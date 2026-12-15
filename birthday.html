@@ -6,27 +6,36 @@
 <title>One More Wish</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg-top:#06040e;
-    --bg-mid:#140b24;
-    --bg-glow:#3b173c;
-    --cream:#fdf1e7;
-    --peach:#f4b98a;
-    --peach-soft:#f8d2b0;
-    --rose:#e88aa0;
-    --gold:#ffd86b;
-    --paper:#fbf6ee;
-    --paper-back:#f4ece0;
-    --ink:#2d202b;
-    --ink-soft:#6d5866;
+    --night-0:#0a0810;
+    --night-1:#150f1d;
+    --night-2:#241424;
+    --ivory:#f6efe6;
+    --ivory-soft:rgba(246,239,230,.76);
+    --champagne:#f0c99e;
+    --champagne-dim:rgba(240,201,158,.48);
+    --blush:#d98b9b;
+
+    --cotton-desk:#f2ebe0;
+    --cotton-sheet:#faf6ef;
+    --cotton-print:#ffffff;
+    --ink:#231c18;
+    --ink-muted:#706259;
+    --ink-faint:rgba(35,28,24,.12);
+    --ink-line:rgba(35,28,24,.18);
+    --terracotta:#9b5b4a;
+    --terracotta-soft:rgba(155,91,74,.12);
+
     --font-display:"Cormorant Garamond",Georgia,serif;
     --font-hand:"Caveat",cursive;
     --font-ui:"DM Sans",system-ui,-apple-system,sans-serif;
   }
+
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html,body{min-height:100%}
+
   body{
     min-height:100svh;
     display:flex;
@@ -35,25 +44,47 @@
     justify-content:center;
     overflow-x:hidden;
     overflow-y:auto;
-    background:radial-gradient(circle at 50% 108%,var(--bg-glow) 0%,var(--bg-mid) 52%,var(--bg-top) 100%);
+    background:radial-gradient(circle at 50% 108%,var(--night-2) 0%,var(--night-1) 52%,var(--night-0) 100%);
     background-attachment:fixed;
-    color:var(--cream);
+    color:var(--ivory);
     font-family:var(--font-display);
     text-align:center;
     -webkit-font-smoothing:antialiased;
     position:relative;
+    transition:background .45s ease,color .35s ease;
   }
+
+  /* Subtle warm candlelight halo during cake scene */
   body::before{
     content:"";
     position:fixed;
     inset:0;
     pointer-events:none;
-    background:radial-gradient(circle at 50% 44%,rgba(255,190,110,.16),transparent 46%);
+    background:radial-gradient(circle at 50% 44%,rgba(240,185,120,.14),transparent 45%);
     opacity:0;
     transition:opacity .9s ease;
     z-index:0;
   }
   body.candle-lit::before{opacity:1}
+
+  /* Subtle cotton paper grain overlay in Journal mode */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0;
+    z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+    transition:opacity .45s ease;
+  }
+  body.mode-journal{
+    background:var(--cotton-desk);
+    color:var(--ink);
+    justify-content:flex-start;
+  }
+  body.mode-journal::before{opacity:0}
+  body.mode-journal::after{opacity:.042}
 
   canvas#sky{
     position:fixed;
@@ -62,129 +93,171 @@
     height:100%;
     pointer-events:none;
     z-index:0;
+    transition:opacity .45s ease;
   }
+  body.mode-journal canvas#sky{opacity:0}
 
-  /* Top chrome: constellation progress + sound toggle */
+  /* Minimalist Editorial Topbar */
   .topbar{
     position:fixed;
     top:0;
     left:0;
     right:0;
-    display:grid;
-    grid-template-columns:1fr auto 1fr;
-    align-items:center;
-    gap:10px;
-    padding:14px 16px 8px;
     z-index:10;
+    padding:18px 24px 12px;
     pointer-events:none;
   }
-  .constellation{
-    grid-column:2;
-    justify-self:center;
+  .topbar-inner{
     display:flex;
     align-items:center;
-    gap:10px;
-    padding:8px 14px;
-    border-radius:999px;
-    background:rgba(15,9,28,.45);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-    border:1px solid rgba(244,185,138,.16);
+    justify-content:space-between;
+    width:100%;
+    max-width:720px;
+    margin:0 auto;
+    gap:16px;
   }
-  .constellation .dot{
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:rgba(253,241,231,.24);
-    transition:transform .4s ease,background .4s ease,box-shadow .4s ease;
-    position:relative;
+  .mode-switch{
+    pointer-events:auto;
+    display:inline-flex;
+    align-items:center;
+    gap:22px;
   }
-  .constellation .line{
-    width:16px;
-    height:1px;
-    background:rgba(244,185,138,.18);
-    transition:background .5s ease;
+  .mode-tab{
+    border:0;
+    background:transparent;
+    color:rgba(246,239,230,.56);
+    font-family:var(--font-ui);
+    font-size:.82rem;
+    font-weight:500;
+    letter-spacing:.04em;
+    padding:4px 0;
+    border-bottom:1px solid transparent;
+    cursor:pointer;
+    transition:color .22s ease,border-color .22s ease;
   }
-  .constellation .dot.done{
-    background:var(--peach);
-    box-shadow:0 0 8px rgba(244,185,138,.55);
+  .mode-tab:hover,.mode-tab:focus-visible{
+    color:var(--ivory);
+    outline:none;
   }
-  .constellation .dot.active{
-    background:var(--gold);
-    transform:scale(1.45);
-    box-shadow:0 0 12px rgba(255,216,107,.85);
-  }
-  .constellation .line.done{
-    background:rgba(244,185,138,.6);
+  .mode-tab[aria-selected="true"]{
+    color:var(--champagne);
+    border-bottom-color:var(--champagne);
   }
 
   .sound-btn{
-    grid-column:3;
-    justify-self:end;
     pointer-events:auto;
-    margin:0;
-    padding:7px 12px;
-    border-radius:999px;
-    border:1px solid rgba(244,185,138,.28);
-    background:rgba(15,9,28,.55);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-    color:var(--peach-soft);
+    border:0;
+    background:transparent;
+    color:rgba(246,239,230,.64);
     font-family:var(--font-ui);
     font-size:.78rem;
     letter-spacing:.03em;
-    white-space:nowrap;
     display:inline-flex;
     align-items:center;
     gap:6px;
+    padding:4px 2px;
     cursor:pointer;
-    transition:background .25s ease,border-color .25s ease,transform .2s ease;
+    transition:color .22s ease;
   }
   .sound-btn:hover,.sound-btn:focus-visible{
-    background:rgba(244,185,138,.18);
-    border-color:var(--peach);
-    color:var(--cream);
+    color:var(--ivory);
     outline:none;
+  }
+  .icon-svg{
+    width:15px;
+    height:15px;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:1.4;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    flex-shrink:0;
+  }
+
+  body.mode-journal .topbar{
+    position:sticky;
+    top:0;
+    background:rgba(242,235,224,.92);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--ink-faint);
+    padding:14px 24px 12px;
+  }
+  body.mode-journal .mode-tab{color:var(--ink-muted)}
+  body.mode-journal .mode-tab:hover,body.mode-journal .mode-tab:focus-visible{color:var(--ink)}
+  body.mode-journal .mode-tab[aria-selected="true"]{
+    color:var(--ink);
+    border-bottom-color:var(--terracotta);
+  }
+  body.mode-journal .sound-btn{color:var(--ink-muted)}
+  body.mode-journal .sound-btn:hover,body.mode-journal .sound-btn:focus-visible{color:var(--ink)}
+
+  /* Quiet bottom progress dots (Birthday mode only) */
+  .progress-dots{
+    position:fixed;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:9px;
+    z-index:10;
+    pointer-events:none;
+  }
+  body.mode-journal .progress-dots{display:none}
+  .progress-dots span{
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:rgba(246,239,230,.24);
+    transition:background .35s ease,transform .35s ease;
+  }
+  .progress-dots span.done{background:rgba(240,201,158,.62)}
+  .progress-dots span.active{
+    background:var(--champagne);
+    transform:scale(1.45);
   }
 
   main{
     position:relative;
     z-index:2;
-    width:min(100%,500px);
-    padding:70px 22px 34px;
+    width:min(100%,480px);
+    padding:76px 24px 52px;
     margin:auto 0;
   }
+  body.mode-journal main{
+    width:min(100%,720px);
+    padding:26px 20px 64px;
+    margin:0 auto;
+    text-align:left;
+  }
 
-  .scene{animation:rise .85s cubic-bezier(.22,1,.36,1) both}
+  .scene{animation:rise .8s cubic-bezier(.22,1,.36,1) both}
   @keyframes rise{
-    from{opacity:0;transform:translateY(18px)}
+    from{opacity:0;transform:translateY(14px)}
     to{opacity:1;transform:translateY(0)}
   }
 
   h1{
-    font-size:clamp(2.1rem,8.5vw,3.15rem);
+    font-size:clamp(2.15rem,8vw,3.1rem);
     font-weight:400;
     line-height:1.18;
     letter-spacing:-.01em;
   }
   p{
-    font-size:clamp(1.08rem,3.4vw,1.25rem);
+    font-size:clamp(1.1rem,3.3vw,1.25rem);
     line-height:1.68;
     margin-top:16px;
-    color:rgba(253,241,231,.92);
+    color:rgba(246,239,230,.9);
   }
 
-  .pill-label{
-    display:inline-block;
-    font-family:var(--font-ui);
-    font-size:.72rem;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    color:var(--peach);
-    padding:5px 12px;
-    border:1px solid rgba(244,185,138,.28);
-    border-radius:999px;
-    background:rgba(255,255,255,.04);
+  .step-index{
+    display:block;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:.95rem;
+    letter-spacing:.12em;
+    color:rgba(240,201,158,.78);
     margin-bottom:14px;
   }
 
@@ -192,47 +265,28 @@
   .intro-lines{display:flex;flex-direction:column;gap:4px}
   .intro-line{
     opacity:0;
-    transform:translateY(12px);
+    transform:translateY(10px);
     animation:lineIn .75s cubic-bezier(.22,1,.36,1) forwards;
   }
   .intro-line:nth-child(1){animation-delay:.12s}
-  .intro-line:nth-child(2){animation-delay:.55s;color:rgba(253,241,231,.76);font-style:italic}
-  .intro-line:nth-child(3){animation-delay:1.05s}
+  .intro-line:nth-child(2){animation-delay:.52s;color:rgba(246,239,230,.72);font-style:italic}
+  .intro-line:nth-child(3){animation-delay:.98s}
   .intro-line:nth-child(4){
-    animation-delay:1.55s;
-    font-weight:600;
-    background:linear-gradient(120deg,var(--cream) 10%,var(--peach) 48%,var(--rose) 75%,var(--cream) 95%);
-    background-size:220% auto;
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    animation-name:lineIn,shimmer;
-    animation-duration:.8s,4s;
-    animation-delay:1.55s,2.3s;
-    animation-fill-mode:forwards,both;
-    animation-iteration-count:1,infinite;
+    animation-delay:1.45s;
+    font-style:italic;
+    font-weight:500;
+    color:var(--champagne);
   }
   @keyframes lineIn{to{opacity:1;transform:translateY(0)}}
-  @keyframes shimmer{to{background-position:220% center}}
 
-  .star-divider{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    margin:22px auto 0;
-    width:160px;
-    opacity:.7;
-  }
-  .star-divider::before,.star-divider::after{
-    content:"";
-    flex:1;
+  .hairline-rule{
+    width:72px;
     height:1px;
-    background:linear-gradient(90deg,transparent,rgba(244,185,138,.6),transparent);
+    margin:26px auto 0;
+    background:linear-gradient(90deg,transparent,rgba(240,201,158,.55),transparent);
   }
-  .star-divider span{color:var(--peach);font-size:.85rem}
 
-  /* Buttons */
+  /* Editorial Buttons (Birthday mode) */
   .btn-row{
     display:flex;
     flex-wrap:wrap;
@@ -243,190 +297,98 @@
   }
   button.cta{
     margin-top:28px;
-    padding:13px 30px;
-    border:1px solid rgba(244,185,138,.75);
-    border-radius:999px;
-    background:rgba(244,185,138,.08);
-    color:var(--peach-soft);
+    padding:12px 28px;
+    border:1px solid rgba(240,201,158,.58);
+    border-radius:3px;
+    background:transparent;
+    color:var(--champagne);
     font-family:var(--font-ui);
-    font-size:.95rem;
+    font-size:.86rem;
     font-weight:500;
-    letter-spacing:.03em;
+    letter-spacing:.06em;
     cursor:pointer;
-    transition:background .25s ease,color .25s ease,transform .2s ease,box-shadow .25s ease;
+    transition:background .22s ease,color .22s ease,border-color .22s ease;
   }
   .btn-row button.cta{margin-top:0}
   button.cta.ghost{
-    border-color:rgba(253,241,231,.28);
-    background:rgba(255,255,255,.04);
-    color:rgba(253,241,231,.82);
-    padding:12px 22px;
+    border-color:rgba(246,239,230,.24);
+    color:rgba(246,239,230,.8);
+    padding:11px 20px;
   }
   button.cta:hover,button.cta:focus-visible{
-    background:var(--peach);
-    color:#1b0f26;
-    transform:translateY(-1px);
-    box-shadow:0 8px 24px rgba(244,185,138,.28);
+    background:var(--champagne);
+    border-color:var(--champagne);
+    color:var(--night-0);
     outline:none;
   }
   button.cta.ghost:hover,button.cta.ghost:focus-visible{
-    background:rgba(253,241,231,.15);
-    color:var(--cream);
-    border-color:rgba(253,241,231,.55);
-    box-shadow:none;
+    background:rgba(246,239,230,.1);
+    border-color:rgba(246,239,230,.55);
+    color:var(--ivory);
   }
 
-  /* Cake scene */
+  /* Fine-line Editorial SVG Cake */
   .cake-wrap{
     position:relative;
     width:220px;
     height:230px;
-    margin:26px auto 0;
+    margin:22px auto 0;
   }
   .cake{
     position:relative;
-    width:200px;
-    height:215px;
+    width:220px;
+    height:224px;
     margin:0 auto;
-    cursor:pointer;
     border:0;
     padding:0;
     background:transparent;
-    display:block;
-    transition:transform .25s ease;
+    cursor:pointer;
+    display:grid;
+    place-items:center;
   }
-  .cake:hover{transform:scale(1.02)}
-  .cake:focus-visible{outline:2px solid var(--peach);outline-offset:8px;border-radius:16px}
-  .cake span{position:absolute;left:50%;transform:translateX(-50%)}
-  .plate{
-    bottom:0;
-    width:210px;
-    height:14px;
-    border-radius:50%;
-    background:radial-gradient(ellipse at center,rgba(253,241,231,.42),rgba(244,185,138,.16) 65%,transparent 75%);
-    box-shadow:0 12px 24px rgba(0,0,0,.6);
-  }
-  .base{
-    bottom:8px;
-    width:180px;
-    height:70px;
-    border-radius:16px 16px 18px 18px;
-    background:linear-gradient(180deg,#d86688 0%,#b8466a 100%);
-    box-shadow:inset 0 -8px 14px rgba(45,10,25,.28);
-    overflow:hidden;
-  }
-  .base::before{
-    content:"";
+  .cake:focus-visible{outline:1px solid var(--champagne);outline-offset:6px;border-radius:4px}
+  .cake svg{width:210px;height:210px;overflow:visible}
+  .cake-halo{
     position:absolute;
-    inset:0 0 auto 0;
-    height:20px;
-    background:
-      radial-gradient(circle at 12px 10px,#fde9dc 11px,transparent 12px),
-      radial-gradient(circle at 36px 12px,#fde9dc 11px,transparent 12px),
-      radial-gradient(circle at 60px 9px,#fde9dc 11px,transparent 12px),
-      radial-gradient(circle at 84px 13px,#fde9dc 11px,transparent 12px),
-      radial-gradient(circle at 108px 10px,#fde9dc 11px,transparent 12px),
-      radial-gradient(circle at 132px 12px,#fde9dc 11px,transparent 12px),
-      radial-gradient(circle at 156px 10px,#fde9dc 11px,transparent 12px),
-      radial-gradient(circle at 176px 11px,#fde9dc 11px,transparent 12px);
-  }
-  .pearls{
-    bottom:12px;
-    width:166px;
-    height:8px;
-    background:radial-gradient(circle,#fff5eb 3px,transparent 3.5px);
-    background-size:16px 8px;
-    opacity:.85;
-  }
-  .top{
-    bottom:75px;
-    width:130px;
-    height:56px;
-    border-radius:14px 14px 10px 10px;
-    background:linear-gradient(180deg,#f29bb0 0%,#df7692 100%);
-    box-shadow:0 4px 10px rgba(0,0,0,.22);
-    overflow:hidden;
-  }
-  .top::before{
-    content:"";
-    position:absolute;
-    inset:0 0 auto 0;
-    height:18px;
-    background:
-      radial-gradient(circle at 12px 9px,#fff3ea 10px,transparent 11px),
-      radial-gradient(circle at 34px 11px,#fff3ea 10px,transparent 11px),
-      radial-gradient(circle at 56px 8px,#fff3ea 10px,transparent 11px),
-      radial-gradient(circle at 78px 12px,#fff3ea 10px,transparent 11px),
-      radial-gradient(circle at 100px 9px,#fff3ea 10px,transparent 11px),
-      radial-gradient(circle at 122px 10px,#fff3ea 10px,transparent 11px);
-  }
-  .candle{
-    bottom:130px;
-    width:11px;
-    height:42px;
-    border-radius:4px;
-    background:repeating-linear-gradient(-35deg,#fdf1e7 0 6px,#f4b98a 6px 11px);
-    box-shadow:0 2px 6px rgba(0,0,0,.25);
-  }
-  .wick{
-    bottom:172px;
-    width:2px;
-    height:7px;
-    background:#2a1b24;
-    border-radius:2px;
-  }
-  .flame{
-    bottom:176px;
-    width:20px;
-    height:32px;
-    border-radius:50% 50% 50% 50%/65% 65% 35% 35%;
-    background:radial-gradient(ellipse at 50% 70%,#fff9d2 0%,#ffc35a 55%,#ff7d3b 100%);
-    box-shadow:0 0 34px 14px rgba(255,160,64,.55),0 0 70px 26px rgba(255,190,110,.25);
-    animation:flicker .48s infinite alternate ease-in-out;
-    transform-origin:bottom center;
-  }
-  .flame::after{
-    content:"";
-    position:absolute;
+    top:16px;
     left:50%;
-    bottom:4px;
     transform:translateX(-50%);
-    width:8px;
-    height:13px;
+    width:110px;
+    height:110px;
     border-radius:50%;
-    background:#fffef2;
-    opacity:.9;
-  }
-  @keyframes flicker{
-    0%{transform:translateX(-50%) scaleY(1) rotate(-1.5deg);opacity:.96}
-    100%{transform:translateX(-50%) scaleY(1.1) rotate(1.5deg);opacity:.86}
-  }
-  .out .flame{display:none}
-  .smoke{
-    position:absolute;
-    left:50%;
-    bottom:176px;
-    width:14px;
-    height:14px;
-    border-radius:50%;
-    background:radial-gradient(circle,rgba(253,241,231,.55),transparent 70%);
+    background:radial-gradient(circle,rgba(255,200,120,.32),transparent 70%);
     pointer-events:none;
-    opacity:0;
+    transition:opacity .4s ease;
   }
-  .out .smoke.s1{animation:smokeUp 1.5s ease-out forwards}
-  .out .smoke.s2{animation:smokeUp 1.7s .22s ease-out forwards}
-  .out .smoke.s3{animation:smokeUp 1.9s .42s ease-out forwards}
-  @keyframes smokeUp{
-    0%{opacity:.7;transform:translate(-50%,0) scale(.6)}
-    50%{opacity:.45;transform:translate(-32%,-34px) scale(1.3)}
-    100%{opacity:0;transform:translate(-65%,-76px) scale(2)}
+  .cake.out .cake-halo{opacity:0}
+  .svg-flame{
+    transform-origin:105px 60px;
+    animation:flameSway .55s infinite alternate ease-in-out;
+  }
+  @keyframes flameSway{
+    0%{transform:scaleY(1) rotate(-1.5deg);opacity:.95}
+    100%{transform:scaleY(1.08) rotate(1.5deg);opacity:.86}
+  }
+  .cake.out .svg-flame{opacity:0;transition:opacity .2s ease}
+  .svg-smoke{
+    opacity:0;
+    transform-origin:105px 56px;
+  }
+  .cake.out .svg-smoke{
+    animation:smokeRise 1.7s ease-out forwards;
+  }
+  @keyframes smokeRise{
+    0%{opacity:0;transform:translateY(2px) scaleY(.85)}
+    25%{opacity:.72}
+    100%{opacity:0;transform:translateY(-28px) scaleY(1.15)}
   }
   .wish-status{
     min-height:26px;
-    margin-top:10px;
-    font-family:var(--font-hand);
-    font-size:1.5rem;
-    color:var(--gold);
+    margin-top:8px;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:1.25rem;
+    color:var(--champagne);
     opacity:0;
     transition:opacity .45s ease;
   }
@@ -438,19 +400,19 @@
     align-items:center;
     justify-content:center;
     margin:26px auto 6px;
-    height:122px;
+    height:124px;
     position:relative;
     width:260px;
   }
   .mini-shot{
     width:82px;
-    padding:5px 5px 15px;
-    background:var(--paper);
-    border-radius:3px;
-    box-shadow:0 12px 26px rgba(0,0,0,.48);
+    padding:5px 5px 14px;
+    background:var(--cotton-sheet);
+    border:1px solid rgba(35,28,24,.12);
+    border-radius:2px;
+    box-shadow:0 12px 26px rgba(0,0,0,.45);
     position:absolute;
     cursor:pointer;
-    border:0;
     transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
   }
   .mini-shot img{
@@ -458,23 +420,22 @@
     width:100%;
     aspect-ratio:4/5;
     object-fit:cover;
-    border-radius:2px;
   }
-  .mini-shot.m0{transform:translateX(-66px) rotate(-10deg) translateY(6px);z-index:1}
-  .mini-shot.m1{transform:translateX(0) rotate(-1.5deg) translateY(-4px);z-index:3}
-  .mini-shot.m2{transform:translateX(66px) rotate(9deg) translateY(7px);z-index:2}
+  .mini-shot.m0{transform:translateX(-66px) rotate(-8deg) translateY(6px);z-index:1}
+  .mini-shot.m1{transform:translateX(0) rotate(-1deg) translateY(-4px);z-index:3}
+  .mini-shot.m2{transform:translateX(66px) rotate(7deg) translateY(7px);z-index:2}
   .mini-shot:hover,.mini-shot:focus-visible{
-    transform:translateY(-10px) scale(1.08) rotate(0deg);
+    transform:translateY(-10px) scale(1.07) rotate(0deg);
     z-index:5;
-    box-shadow:0 18px 34px rgba(0,0,0,.6);
+    box-shadow:0 18px 34px rgba(0,0,0,.58);
     outline:none;
   }
 
-  /* Interactive 3D Polaroid (Scene 5) */
+  /* Archival Print Flip Card (Scene 5) */
   .polaroid-stage{
     perspective:1100px;
-    margin:6px auto 0;
-    width:min(100%,300px);
+    margin:4px auto 0;
+    width:min(100%,292px);
   }
   .polaroid-flip{
     position:relative;
@@ -491,63 +452,47 @@
     color:inherit;
   }
   .polaroid-flip:focus-visible{
-    outline:2px solid var(--peach);
+    outline:1px solid var(--champagne);
     outline-offset:8px;
-    border-radius:8px;
+    border-radius:2px;
   }
-  .polaroid-flip.rot-0{transform:rotate(-2.4deg)}
-  .polaroid-flip.rot-1{transform:rotate(2deg)}
-  .polaroid-flip.rot-2{transform:rotate(-1.6deg)}
+  .polaroid-flip.rot-0{transform:rotate(-1.8deg)}
+  .polaroid-flip.rot-1{transform:rotate(1.6deg)}
+  .polaroid-flip.rot-2{transform:rotate(-1.2deg)}
   .polaroid-flip.is-flipped{transform:rotateY(180deg) rotate(0deg) !important}
 
   .polaroid-face{
     width:100%;
-    background:var(--paper);
-    border-radius:5px;
-    padding:12px 12px 16px;
-    box-shadow:0 22px 46px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.22);
+    background:var(--cotton-sheet);
+    border:1px solid rgba(35,28,24,.1);
+    border-radius:2px;
+    padding:11px 11px 16px;
+    box-shadow:0 22px 44px rgba(0,0,0,.52),0 2px 6px rgba(0,0,0,.22);
     backface-visibility:hidden;
     -webkit-backface-visibility:hidden;
     position:relative;
   }
-  .polaroid-front{
-    transform:rotateY(0deg);
-  }
+  .polaroid-front{transform:rotateY(0deg)}
   .polaroid-back{
     position:absolute;
     inset:0;
     transform:rotateY(180deg);
     background:
-      repeating-linear-gradient(0deg,rgba(45,32,43,.025) 0 1px,transparent 1px 28px),
-      var(--paper-back);
+      repeating-linear-gradient(0deg,rgba(35,28,24,.035) 0 1px,transparent 1px 28px),
+      #f2eadc;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    padding:26px 22px;
+    padding:26px 24px;
     color:var(--ink);
-  }
-  .washi-tape{
-    position:absolute;
-    top:-11px;
-    left:50%;
-    transform:translateX(-50%) rotate(-2deg);
-    width:88px;
-    height:22px;
-    background:linear-gradient(90deg,rgba(244,185,138,.62),rgba(232,138,160,.52));
-    box-shadow:0 2px 5px rgba(0,0,0,.18);
-    border-left:2px dashed rgba(255,255,255,.35);
-    border-right:2px dashed rgba(255,255,255,.35);
-    pointer-events:none;
-    z-index:2;
   }
   .photo-frame{
     width:100%;
     aspect-ratio:4/5;
-    max-height:42svh;
+    max-height:41svh;
     overflow:hidden;
-    border-radius:2px;
-    background:#1e1424;
+    background:#19121e;
     position:relative;
   }
   .photo-frame img{
@@ -555,11 +500,11 @@
     width:100%;
     height:100%;
     object-fit:cover;
-    animation:develop 1.15s cubic-bezier(.22,1,.36,1) both;
+    animation:develop 1.05s cubic-bezier(.22,1,.36,1) both;
   }
   @keyframes develop{
-    0%{filter:brightness(.35) sepia(.45) blur(7px) contrast(.85);transform:scale(1.04)}
-    100%{filter:brightness(1) sepia(0) blur(0) contrast(1);transform:scale(1)}
+    0%{filter:brightness(.45) sepia(.28) blur(5px);transform:scale(1.03)}
+    100%{filter:brightness(1) sepia(0) blur(0);transform:scale(1)}
   }
   .polaroid-caption{
     margin-top:12px;
@@ -568,76 +513,74 @@
     line-height:1.15;
     color:var(--ink);
   }
-  .wax-seal{
-    width:40px;
-    height:40px;
+  .monogram-mark{
+    width:34px;
+    height:34px;
     border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#e88aa0,#b64867 70%,#862d47);
-    color:#fff5ec;
+    border:1px solid rgba(155,91,74,.45);
+    color:var(--terracotta);
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:1.05rem;
     display:grid;
     place-items:center;
-    font-size:1.1rem;
-    box-shadow:0 4px 10px rgba(134,45,71,.35),inset 0 2px 4px rgba(255,255,255,.28);
     margin-bottom:18px;
   }
   .back-note{
     font-family:var(--font-hand);
-    font-size:1.55rem;
+    font-size:1.52rem;
     line-height:1.35;
     color:var(--ink);
   }
   .flip-back-hint{
     margin-top:20px;
     font-family:var(--font-ui);
-    font-size:.75rem;
-    letter-spacing:.08em;
+    font-size:.7rem;
+    letter-spacing:.1em;
     text-transform:uppercase;
-    color:var(--ink-soft);
+    color:var(--ink-muted);
   }
 
   .peek-hint{
     margin-top:12px;
     font-family:var(--font-ui);
-    font-size:.76rem;
-    letter-spacing:.05em;
-    color:rgba(248,210,176,.72);
+    font-size:.75rem;
+    letter-spacing:.04em;
+    color:rgba(246,239,230,.58);
   }
 
-  .card{
+  .reason-box{
     margin-top:14px;
-    padding:18px 20px;
-    border-radius:16px;
-    background:rgba(255,255,255,.07);
-    border:1px solid rgba(244,185,138,.2);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-    box-shadow:0 12px 30px rgba(0,0,0,.22);
+    padding:16px 18px;
+    border-top:1px solid rgba(240,201,158,.24);
+    border-bottom:1px solid rgba(240,201,158,.24);
   }
-  .card p{
+  .reason-box p{
     margin-top:0;
     font-style:italic;
     font-size:1.22rem;
     line-height:1.55;
+    color:var(--ivory);
   }
 
-  /* Final Scene: Fanned Collage + Keepsake Letter */
+  /* Final Scene: Archival Collage + Letter */
   .collage{
     position:relative;
     display:flex;
     align-items:center;
     justify-content:center;
-    height:164px;
-    margin:6px auto 18px;
+    height:162px;
+    margin:4px auto 16px;
     width:min(100%,340px);
   }
   .collage-item{
     position:absolute;
-    width:112px;
-    padding:6px 6px 20px;
-    background:var(--paper);
-    border-radius:4px;
-    box-shadow:0 14px 30px rgba(0,0,0,.55);
-    border:0;
+    width:110px;
+    padding:6px 6px 18px;
+    background:var(--cotton-sheet);
+    border:1px solid rgba(35,28,24,.12);
+    border-radius:2px;
+    box-shadow:0 14px 30px rgba(0,0,0,.5);
     cursor:pointer;
     transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
   }
@@ -646,42 +589,38 @@
     width:100%;
     aspect-ratio:4/5;
     object-fit:cover;
-    border-radius:2px;
   }
-  .collage-item.c0{transform:translateX(-88px) rotate(-11deg) translateY(8px);z-index:1}
+  .collage-item.c0{transform:translateX(-86px) rotate(-9deg) translateY(8px);z-index:1}
   .collage-item.c1{transform:translateX(0) rotate(-1deg) translateY(-6px);z-index:3}
-  .collage-item.c2{transform:translateX(88px) rotate(10deg) translateY(9px);z-index:2}
+  .collage-item.c2{transform:translateX(86px) rotate(8deg) translateY(9px);z-index:2}
   .collage-item:hover,.collage-item:focus-visible{
-    transform:translateY(-12px) scale(1.09) rotate(0deg);
+    transform:translateY(-11px) scale(1.08) rotate(0deg);
     z-index:6;
-    box-shadow:0 22px 42px rgba(0,0,0,.68);
-    outline:2px solid var(--peach);
+    box-shadow:0 22px 42px rgba(0,0,0,.64);
+    outline:1px solid var(--champagne);
     outline-offset:3px;
   }
   .collage-hint{
     font-family:var(--font-ui);
-    font-size:.75rem;
-    color:rgba(248,210,176,.7);
-    margin:-6px 0 14px;
+    font-size:.74rem;
+    color:rgba(246,239,230,.58);
+    margin:-4px 0 16px;
     letter-spacing:.04em;
   }
 
   .letter-card{
     padding:24px 22px;
-    border-radius:18px;
-    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
-    border:1px solid rgba(244,185,138,.32);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    box-shadow:0 20px 44px rgba(0,0,0,.35);
+    border-radius:3px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(240,201,158,.24);
     text-align:center;
   }
   .letter-card p{margin-top:0;font-size:1.2rem;line-height:1.72}
   .letter-sign{
     margin-top:16px !important;
     font-family:var(--font-hand);
-    font-size:1.8rem !important;
-    color:var(--peach-soft);
+    font-size:1.82rem !important;
+    color:var(--champagne);
   }
 
   /* Lightbox Modal */
@@ -692,24 +631,24 @@
     display:grid;
     place-items:center;
     padding:20px;
-    background:rgba(7,4,14,.86);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
+    background:rgba(12,9,14,.84);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
     opacity:0;
     pointer-events:none;
-    transition:opacity .28s ease;
+    transition:opacity .26s ease;
   }
   .lightbox.open{opacity:1;pointer-events:auto}
   .lightbox-box{
     position:relative;
     width:min(100%,420px);
-    background:var(--paper);
+    background:var(--cotton-sheet);
     color:var(--ink);
-    padding:12px 12px 18px;
-    border-radius:6px;
-    box-shadow:0 28px 60px rgba(0,0,0,.75);
-    transform:scale(.94);
-    transition:transform .3s cubic-bezier(.22,1,.36,1);
+    padding:12px 12px 20px;
+    border-radius:2px;
+    box-shadow:0 28px 60px rgba(0,0,0,.72);
+    transform:scale(.96);
+    transition:transform .28s cubic-bezier(.22,1,.36,1);
     text-align:center;
   }
   .lightbox.open .lightbox-box{transform:scale(1)}
@@ -718,8 +657,7 @@
     width:100%;
     max-height:66svh;
     object-fit:contain;
-    background:#171020;
-    border-radius:3px;
+    background:#1b151a;
   }
   .lightbox-cap{
     margin-top:12px;
@@ -732,50 +670,669 @@
     font-family:var(--font-display);
     font-style:italic;
     font-size:1rem;
-    color:var(--ink-soft);
+    color:var(--ink-muted);
   }
   .lightbox-close{
     position:absolute;
     top:-14px;
     right:-14px;
-    width:36px;
-    height:36px;
+    width:34px;
+    height:34px;
     border-radius:50%;
-    border:1px solid rgba(244,185,138,.5);
-    background:#1a1029;
-    color:var(--cream);
-    font-size:1.25rem;
+    border:1px solid rgba(35,28,24,.22);
+    background:var(--cotton-sheet);
+    color:var(--ink);
+    font-size:1.15rem;
     line-height:1;
     cursor:pointer;
     display:grid;
     place-items:center;
-    box-shadow:0 6px 16px rgba(0,0,0,.45);
+    box-shadow:0 6px 16px rgba(0,0,0,.3);
   }
   .lightbox-close:hover,.lightbox-close:focus-visible{
-    background:var(--peach);
-    color:#1b0f26;
+    background:var(--ink);
+    color:var(--cotton-sheet);
     outline:none;
   }
 
-  @media (max-width:520px){
-    .topbar{display:flex;justify-content:space-between;padding:12px 14px 6px}
-    .constellation{gap:6px;padding:7px 11px}
-    .constellation .line{width:10px}
-    .sound-btn{padding:7px 11px;font-size:.74rem}
+  /* ===== Cream Cotton Paper Daily Journal ===== */
+  .paper-sheet{
+    background:var(--cotton-sheet);
+    border:1px solid var(--ink-faint);
+    border-radius:3px;
+    box-shadow:0 18px 46px rgba(35,24,18,.07),0 1px 3px rgba(35,24,18,.04);
+    padding:34px 38px 30px;
+    color:var(--ink);
+    position:relative;
+  }
+  .j-header{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--ink-faint);
+  }
+  .j-greeting{
+    font-family:var(--font-display);
+    font-size:clamp(1.7rem,4.8vw,2.2rem);
+    font-weight:400;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  .j-subtitle{
+    margin-top:4px;
+    font-family:var(--font-ui);
+    font-size:.78rem;
+    color:var(--ink-muted);
+    letter-spacing:.01em;
+  }
+  .j-pages-count{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:1rem;
+    color:var(--ink-muted);
   }
 
-  @media (max-width:420px){
-    main{padding:64px 18px 28px}
-    .polaroid-stage{width:min(100%,274px)}
+  .j-tabs{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    border-bottom:1px solid var(--ink-faint);
+    margin-bottom:24px;
+  }
+  .j-tab{
+    border:0;
+    background:transparent;
+    color:var(--ink-muted);
+    font-family:var(--font-ui);
+    font-size:.82rem;
+    font-weight:500;
+    letter-spacing:.03em;
+    padding:12px 0;
+    border-bottom:1.5px solid transparent;
+    margin-bottom:-1px;
+    cursor:pointer;
+    transition:color .2s ease,border-color .2s ease;
+  }
+  .j-tab:hover,.j-tab:focus-visible{color:var(--ink);outline:none}
+  .j-tab[aria-selected="true"]{
+    color:var(--ink);
+    border-bottom-color:var(--terracotta);
+  }
+
+  /* Write View: Unified Notebook Flow */
+  .j-date-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--ink-faint);
+  }
+  .j-date-main{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    min-width:0;
+  }
+  .j-date-day{
+    font-family:var(--font-display);
+    font-size:clamp(1.6rem,5vw,2.05rem);
+    font-weight:500;
+    line-height:1.1;
+    color:var(--ink);
+  }
+  .j-date-sub{
+    font-family:var(--font-ui);
+    font-size:.78rem;
+    color:var(--ink-muted);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .j-date-actions{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-shrink:0;
+  }
+  .j-icon-btn{
+    width:32px;
+    height:32px;
+    border-radius:3px;
+    border:1px solid transparent;
+    background:transparent;
+    color:var(--ink-muted);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .j-icon-btn:hover,.j-icon-btn:focus-visible{
+    background:rgba(35,28,24,.05);
+    color:var(--ink);
+    outline:none;
+  }
+  .j-icon-btn.bookmarked{color:var(--terracotta)}
+  .j-icon-btn.bookmarked svg{fill:var(--terracotta)}
+  .j-date-picker-wrap{position:relative;display:inline-flex;align-items:center}
+  .j-date-input{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    width:100%;
+    height:100%;
+    cursor:pointer;
+  }
+  .j-text-link{
+    border:0;
+    background:transparent;
+    color:var(--terracotta);
+    font-family:var(--font-ui);
+    font-size:.76rem;
+    font-weight:500;
+    cursor:pointer;
+    padding:0;
+    text-decoration:underline;
+    text-decoration-color:rgba(155,91,74,.38);
+    text-underline-offset:3px;
+  }
+  .j-text-link:hover,.j-text-link:focus-visible{
+    color:var(--ink);
+    text-decoration-color:var(--ink);
+    outline:none;
+  }
+  .j-text-link.muted{
+    color:var(--ink-muted);
+    text-decoration-color:rgba(112,98,89,.35);
+  }
+  .j-text-link.muted:hover{color:var(--ink)}
+
+  /* Inline Mood Line */
+  .j-mood-row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:8px 14px;
+    padding:14px 0;
+    border-bottom:1px solid var(--ink-faint);
+  }
+  .j-row-label{
+    font-family:var(--font-ui);
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+    margin-right:4px;
+  }
+  .j-mood-word{
+    border:0;
+    background:transparent;
+    font-family:var(--font-display);
+    font-size:1.12rem;
+    color:var(--ink-muted);
+    cursor:pointer;
+    padding:2px 0;
+    border-bottom:1px solid transparent;
+    transition:color .18s ease,border-color .18s ease;
+  }
+  .j-mood-word:hover,.j-mood-word:focus-visible{color:var(--ink);outline:none}
+  .j-mood-word[aria-pressed="true"]{
+    color:var(--terracotta);
+    font-style:italic;
+    font-weight:600;
+    border-bottom-color:var(--terracotta);
+  }
+
+  /* Subtle Prompt Whisper */
+  .j-prompt-row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 16px;
+    padding:14px 0;
+    border-bottom:1px solid var(--ink-faint);
+  }
+  .j-prompt-text{
+    margin-top:0;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:1.12rem;
+    line-height:1.45;
+    color:var(--ink-muted);
+    flex:1;
+    min-width:200px;
+  }
+  .j-prompt-links{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-shrink:0;
+  }
+
+  /* One Good Thing Underline Input */
+  .j-highlight-block{
+    padding:18px 0 6px;
+  }
+  .j-field-label{
+    display:block;
+    font-family:var(--font-ui);
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+    margin-bottom:6px;
+  }
+  .j-underline-input{
+    width:100%;
+    border:0;
+    border-bottom:1px solid var(--ink-line);
+    background:transparent;
+    color:var(--ink);
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:1.18rem;
+    line-height:1.5;
+    padding:6px 0 8px;
+    resize:none;
+    transition:border-color .2s ease;
+  }
+  .j-underline-input::placeholder{color:rgba(112,98,89,.5)}
+  .j-underline-input:focus{outline:none;border-bottom-color:var(--terracotta)}
+
+  /* Borderless Writing Canvas */
+  .j-body-block{
+    padding:18px 0 10px;
+  }
+  .j-paper-textarea{
+    width:100%;
+    min-height:210px;
+    border:0;
+    background:transparent;
+    color:var(--ink);
+    font-family:var(--font-display);
+    font-size:1.22rem;
+    line-height:1.82;
+    padding:4px 0;
+    resize:vertical;
+  }
+  .j-paper-textarea::placeholder{color:rgba(112,98,89,.48);font-style:italic}
+  .j-paper-textarea:focus{outline:none}
+
+  /* Attached Matte Prints */
+  .j-photos-block{
+    padding:12px 0 18px;
+    border-top:1px solid var(--ink-faint);
+  }
+  .j-photos-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .j-add-photo-btn{
+    border:1px solid var(--ink-line);
+    background:transparent;
+    color:var(--ink);
+    font-family:var(--font-ui);
+    font-size:.78rem;
+    font-weight:500;
+    padding:6px 12px;
+    border-radius:3px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    cursor:pointer;
+    transition:background .18s ease,border-color .18s ease;
+  }
+  .j-add-photo-btn:hover,.j-add-photo-btn:focus-visible{
+    background:rgba(35,28,24,.04);
+    border-color:var(--ink);
+    outline:none;
+  }
+  .j-photo-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(128px,1fr));
+    gap:14px;
+    margin-top:14px;
+  }
+  .j-photo-grid:empty{display:none}
+  .j-print{
+    position:relative;
+    background:var(--cotton-print);
+    border:1px solid var(--ink-faint);
+    border-radius:2px;
+    padding:6px 6px 10px;
+    box-shadow:0 8px 20px rgba(35,24,18,.08);
+    transform:rotate(-0.8deg);
+    transition:transform .2s ease;
+  }
+  .j-print:nth-child(even){transform:rotate(0.9deg)}
+  .j-print:hover{transform:rotate(0deg) translateY(-2px)}
+  .j-print-img-btn{
+    display:block;
+    width:100%;
+    padding:0;
+    border:0;
+    background:#ece4d7;
+    overflow:hidden;
+    cursor:pointer;
+    aspect-ratio:4/5;
+  }
+  .j-print-img-btn img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .j-print-cap{
+    width:100%;
+    margin-top:6px;
+    border:0;
+    border-bottom:1px dashed rgba(35,28,24,.2);
+    background:transparent;
+    font-family:var(--font-hand);
+    font-size:1.15rem;
+    color:var(--ink);
+    text-align:center;
+    padding:2px 4px;
+  }
+  .j-print-cap::placeholder{color:rgba(112,98,89,.5)}
+  .j-print-cap:focus{outline:none;border-bottom-color:var(--terracotta)}
+  .j-print-del{
+    position:absolute;
+    top:-8px;
+    right:-8px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:1px solid var(--ink-line);
+    background:var(--cotton-sheet);
+    color:var(--ink);
+    font-size:.88rem;
+    line-height:1;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    box-shadow:0 3px 8px rgba(35,24,18,.16);
+  }
+  .j-print-del:hover{background:var(--ink);color:var(--cotton-sheet)}
+
+  /* Write Footer */
+  .j-save-bar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding-top:16px;
+    border-top:1px solid var(--ink-faint);
+  }
+  .j-meta-left{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-ui);
+    font-size:.76rem;
+    color:var(--ink-muted);
+  }
+  .j-save-actions{display:flex;align-items:center;gap:14px}
+  .j-save-btn{
+    border:1px solid var(--ink);
+    background:var(--ink);
+    color:var(--cotton-sheet);
+    font-family:var(--font-ui);
+    font-size:.8rem;
+    font-weight:500;
+    letter-spacing:.04em;
+    padding:9px 20px;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background .18s ease,color .18s ease;
+  }
+  .j-save-btn:hover,.j-save-btn:focus-visible{
+    background:var(--terracotta);
+    border-color:var(--terracotta);
+    outline:none;
+  }
+  .j-delete-link{
+    border:0;
+    background:transparent;
+    font-family:var(--font-ui);
+    font-size:.76rem;
+    color:var(--ink-muted);
+    cursor:pointer;
+    padding:4px 2px;
+  }
+  .j-delete-link:hover,.j-delete-link.confirming{color:var(--terracotta);text-decoration:underline}
+
+  /* Pages (Timeline) Index */
+  .j-filter-row{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--ink-faint);
+  }
+  .j-search-wrap{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border-bottom:1px solid var(--ink-line);
+    padding-bottom:6px;
+    color:var(--ink-muted);
+  }
+  .j-search-input{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:var(--ink);
+    font-family:var(--font-ui);
+    font-size:.86rem;
+    padding:4px 0;
+  }
+  .j-search-input::placeholder{color:rgba(112,98,89,.58)}
+  .j-search-input:focus{outline:none}
+  .j-filter-words{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 14px;
+  }
+  .j-page-item{
+    padding:22px 0;
+    border-bottom:1px solid var(--ink-faint);
+  }
+  .j-page-item:last-child{border-bottom:0}
+  .j-entry-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .j-entry-date{
+    font-family:var(--font-display);
+    font-size:1.3rem;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .j-entry-meta{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-ui);
+    font-size:.76rem;
+    color:var(--ink-muted);
+  }
+  .j-mood-italic{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:1rem;
+    color:var(--terracotta);
+  }
+  .j-highlight-line{
+    margin:6px 0 10px;
+    padding-left:12px;
+    border-left:1.5px solid var(--terracotta);
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:1.08rem;
+    line-height:1.5;
+    color:var(--ink-muted);
+  }
+  .j-entry-body{
+    margin-top:0;
+    font-family:var(--font-display);
+    font-size:1.14rem;
+    line-height:1.72;
+    white-space:pre-wrap;
+    color:var(--ink);
+  }
+  .j-thumb-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:14px;
+  }
+  .j-thumb{
+    width:82px;
+    padding:4px 4px 12px;
+    background:var(--cotton-print);
+    border:1px solid var(--ink-faint);
+    border-radius:2px;
+    box-shadow:0 6px 14px rgba(35,24,18,.08);
+    cursor:pointer;
+    transition:transform .18s ease;
+  }
+  .j-thumb:hover{transform:translateY(-2px)}
+  .j-thumb img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .j-empty{
+    text-align:center;
+    padding:42px 16px;
+  }
+  .j-empty h2{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:1.5rem;
+    color:var(--ink);
+  }
+  .j-empty p{
+    margin-top:8px;
+    font-size:1.05rem;
+    color:var(--ink-muted);
+  }
+  .j-empty .j-save-btn{margin-top:20px}
+
+  /* Calendar View */
+  .j-cal-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .j-cal-month{
+    font-family:var(--font-display);
+    font-size:1.4rem;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .j-cal-weekdays,.j-cal-grid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:4px;
+  }
+  .j-cal-weekdays span{
+    font-family:var(--font-ui);
+    font-size:.68rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+    text-align:center;
+    padding-bottom:8px;
+  }
+  .j-cal-cell{
+    aspect-ratio:1/1;
+    min-height:40px;
+    border-radius:2px;
+    border:1px solid transparent;
+    background:transparent;
+    color:var(--ink);
+    font-family:var(--font-ui);
+    font-size:.84rem;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    cursor:pointer;
+    transition:background .16s ease,border-color .16s ease;
+  }
+  .j-cal-cell:hover,.j-cal-cell:focus-visible{
+    background:rgba(35,28,24,.04);
+    outline:none;
+  }
+  .j-cal-cell.is-today{
+    border-color:var(--ink-line);
+    font-weight:500;
+  }
+  .j-cal-cell.is-selected{
+    background:var(--terracotta-soft);
+    border-color:rgba(155,91,74,.45);
+  }
+  .j-cal-dot{
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:var(--terracotta);
+  }
+  .j-cal-blank{pointer-events:none;opacity:0}
+  .j-cal-preview{
+    margin-top:22px;
+    padding-top:20px;
+    border-top:1px solid var(--ink-faint);
+  }
+  .j-cal-preview .j-save-btn{margin-top:16px}
+
+  /* Discreet Sheet Footer */
+  .j-sheet-footer{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:22px;
+    padding-top:14px;
+    border-top:1px solid var(--ink-faint);
+    font-family:var(--font-ui);
+    font-size:.74rem;
+    color:var(--ink-muted);
+  }
+  .j-backup-links{display:flex;align-items:center;gap:14px}
+  .j-toast{color:var(--terracotta);min-height:16px}
+
+  @media (max-width:560px){
+    .topbar{padding:14px 16px 10px}
+    body.mode-journal .topbar{padding:12px 16px 10px}
+    main{padding:72px 18px 46px}
+    body.mode-journal main{padding:16px 12px 46px}
+    .paper-sheet{padding:24px 18px 22px}
+    .polaroid-stage{width:min(100%,268px)}
     .photo-frame{max-height:38svh}
-    .collage{height:152px}
-    .collage-item{width:100px}
-    .collage-item.c0{transform:translateX(-78px) rotate(-11deg) translateY(8px)}
-    .collage-item.c2{transform:translateX(78px) rotate(10deg) translateY(9px)}
+    .collage{height:150px}
+    .collage-item{width:98px}
+    .collage-item.c0{transform:translateX(-76px) rotate(-9deg) translateY(8px)}
+    .collage-item.c2{transform:translateX(76px) rotate(8deg) translateY(9px)}
+    .j-cal-cell{min-height:36px;font-size:.8rem}
   }
 
   @media (prefers-reduced-motion:reduce){
-    .scene,.flame,.intro-line,.photo-frame img,.smoke{animation:none !important;opacity:1 !important;transform:none !important;filter:none !important}
+    .scene,.svg-flame,.intro-line,.photo-frame img,.svg-smoke{animation:none !important;opacity:1 !important;transform:none !important;filter:none !important}
     .polaroid-flip,.lightbox,.lightbox-box{transition:none}
   }
 </style>
@@ -783,12 +1340,23 @@
 <body>
 <canvas id="sky"></canvas>
 
-<header class="topbar" aria-label="Story progress">
-  <div class="constellation" id="constellation"></div>
-  <button class="sound-btn" id="soundToggle" type="button" aria-pressed="true" title="Toggle chimes">
-    <span id="soundIcon">♪</span><span id="soundLabel">Sound on</span>
-  </button>
+<header class="topbar" aria-label="Navigation">
+  <div class="topbar-inner">
+    <nav class="mode-switch" aria-label="Mode">
+      <button class="mode-tab" id="modeBirthday" type="button" aria-selected="true">Birthday</button>
+      <button class="mode-tab" id="modeJournal" type="button" aria-selected="false">Journal</button>
+    </nav>
+    <button class="sound-btn" id="soundToggle" type="button" aria-pressed="true" title="Toggle chimes">
+      <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path id="soundWave" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+      </svg>
+      <span id="soundLabel">Sound</span>
+    </button>
+  </div>
 </header>
+
+<div class="progress-dots" id="progressDots" aria-hidden="true"></div>
 
 <main id="stage" aria-live="polite"></main>
 
@@ -811,7 +1379,7 @@ const MEMORIES = [
     pos: "50% 22%",
     reason: "The way you laugh before you finish telling the story.",
     caption: "Golden light, effortlessly you",
-    backNote: "This smile right here — it softens every room you walk into."
+    backNote: "This smile right here. It softens every room you walk into."
   },
   {
     photo: "photo2.jpg",
@@ -829,13 +1397,32 @@ const MEMORIES = [
   }
 ];
 const LETTER = "Another year of you, and I'm the lucky one. I hope this one is gentle with you and gives you everything you've been quietly hoping for.";
-const SONG = ""; // e.g. "song.mp3" placed beside this file (optional; built-in gentle chimes play when empty)
+const SONG = ""; // e.g. "song.mp3" placed beside this file (optional; subtle chimes play when empty)
+const JOURNAL_PROMPTS = [
+  "What small moment today made you pause?",
+  "What are you grateful for right now?",
+  "If today had a short title, what would it be?",
+  "Who or what brought warmth into today?",
+  "What gave you energy today, and what took some out of you?",
+  "What is something you handled well today?",
+  "What did you notice today that you usually rush past?",
+  "What do you hope tomorrow feels like?",
+  "What is one thing worth remembering about today?",
+  "What song, meal, or detail felt like comfort today?",
+  "What made you laugh or feel most like yourself today?",
+  "What worry can you put down for the night?",
+  "What are you looking forward to this week?",
+  "If you could keep one scene from today, what would it be?",
+  "What felt steady and peaceful today?"
+];
 // ==========================
 
 const stage = document.getElementById("stage");
-const constellationEl = document.getElementById("constellation");
+const progressDotsEl = document.getElementById("progressDots");
+const modeBirthdayBtn = document.getElementById("modeBirthday");
+const modeJournalBtn = document.getElementById("modeJournal");
 const soundToggle = document.getElementById("soundToggle");
-const soundIcon = document.getElementById("soundIcon");
+const soundWave = document.getElementById("soundWave");
 const soundLabel = document.getElementById("soundLabel");
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lbImg");
@@ -843,8 +1430,17 @@ const lbCap = document.getElementById("lbCap");
 const lbNote = document.getElementById("lbNote");
 const lbClose = document.getElementById("lbClose");
 
+// Monochrome inline SVG icons
+const SVG = {
+  chevLeft: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>`,
+  chevRight: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>`,
+  calendar: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+  bookmark: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`,
+  camera: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>`,
+  search: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`
+};
+
 const TOTAL_STEPS = 6;
-let currentStep = 0;
 let activeView = "intro";
 let currentMemoryIndex = 0;
 let soundEnabled = true;
@@ -853,23 +1449,17 @@ let audioCtx = null;
 const music = SONG ? new Audio(SONG) : null;
 if (music) music.loop = true;
 
-// ----- Progress Constellation -----
 function renderProgress(step) {
-  currentStep = step;
-  constellationEl.innerHTML = "";
+  progressDotsEl.innerHTML = "";
   for (let i = 0; i < TOTAL_STEPS; i++) {
-    if (i > 0) {
-      const line = document.createElement("span");
-      line.className = "line" + (i <= step ? " done" : "");
-      constellationEl.appendChild(line);
-    }
     const dot = document.createElement("span");
-    dot.className = "dot" + (i < step ? " done" : i === step ? " active" : "");
-    constellationEl.appendChild(dot);
+    if (i < step) dot.className = "done";
+    else if (i === step) dot.className = "active";
+    progressDotsEl.appendChild(dot);
   }
 }
 
-// ----- Gentle Web Audio Music-Box Chimes -----
+// ----- Gentle Web Audio Chimes -----
 function ensureAudio() {
   if (!soundEnabled) return null;
   if (!audioCtx) {
@@ -882,7 +1472,7 @@ function ensureAudio() {
   return audioCtx;
 }
 
-function playTone(freq, delay = 0, duration = 0.85, gainPeak = 0.045) {
+function playTone(freq, delay = 0, duration = 0.85, gainPeak = 0.04) {
   if (!soundEnabled || SONG) return;
   const ctx = ensureAudio();
   if (!ctx) return;
@@ -903,20 +1493,20 @@ function playTone(freq, delay = 0, duration = 0.85, gainPeak = 0.045) {
 function playChime(kind) {
   if (!soundEnabled) return;
   if (kind === "step") {
-    playTone(523.25, 0, 0.55, 0.03);
-    playTone(659.25, 0.09, 0.65, 0.028);
+    playTone(523.25, 0, 0.5, 0.025);
+    playTone(659.25, 0.09, 0.6, 0.024);
   } else if (kind === "wish") {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => playTone(f, idx * 0.11, 1.3, 0.042));
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => playTone(f, idx * 0.11, 1.25, 0.038));
   } else if (kind === "sparkle") {
-    [659.25, 783.99, 987.77, 1318.5].forEach((f, idx) => playTone(f, idx * 0.08, 1.0, 0.035));
+    [659.25, 783.99, 987.77, 1318.5].forEach((f, idx) => playTone(f, idx * 0.08, 0.95, 0.03));
   }
 }
 
 soundToggle.addEventListener("click", () => {
   soundEnabled = !soundEnabled;
   soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-  soundIcon.textContent = soundEnabled ? "♪" : "✕";
-  soundLabel.textContent = soundEnabled ? "Sound on" : "Muted";
+  soundWave.style.display = soundEnabled ? "" : "none";
+  soundLabel.textContent = soundEnabled ? "Sound" : "Muted";
   if (music) {
     if (soundEnabled && audioStarted) music.play().catch(() => {});
     else music.pause();
@@ -925,7 +1515,7 @@ soundToggle.addEventListener("click", () => {
   }
 });
 
-// ----- Scene Renderer -----
+// ----- Birthday Scenes -----
 function setCandleGlow(on) {
   document.body.classList.toggle("candle-lit", on);
 }
@@ -951,7 +1541,7 @@ function intro() {
       <h1 class="intro-line">Forgotten?</h1>
       <h1 class="intro-line">Never.</h1>
     </div>
-    <div class="star-divider" aria-hidden="true"><span>✦</span></div>`,
+    <div class="hairline-rule" aria-hidden="true"></div>`,
     "Open it",
     () => {
       audioStarted = true;
@@ -966,8 +1556,7 @@ function quiet() {
   activeView = "quiet";
   setCandleGlow(false);
   show(
-    `<span class="pill-label">Just us now</span>
-     <h1>The noise is over.</h1>
+    `<h1>The noise is over.</h1>
      <p>The calls have slowed down. The messages have stopped coming in.</p>
      <p>So this one doesn't have to compete with anything.</p>`,
     "Go on",
@@ -980,21 +1569,31 @@ function cake() {
   activeView = "cake";
   setCandleGlow(true);
   show(
-    `<span class="pill-label">Make a wish</span>
-     <h1>You get one more wish.</h1>
+    `<h1>You get one more wish.</h1>
      <p>Close your eyes, make it, then tap the candle.</p>
      <div class="cake-wrap">
        <button class="cake" id="cake" type="button" aria-label="Blow out the candle">
-         <span class="plate"></span>
-         <span class="base"></span>
-         <span class="pearls"></span>
-         <span class="top"></span>
-         <span class="candle"></span>
-         <span class="wick"></span>
-         <span class="flame" id="flame"></span>
-         <span class="smoke s1"></span>
-         <span class="smoke s2"></span>
-         <span class="smoke s3"></span>
+         <span class="cake-halo" aria-hidden="true"></span>
+         <svg viewBox="0 0 210 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+           <!-- Plate -->
+           <ellipse cx="105" cy="186" rx="78" ry="8" stroke="rgba(240,201,158,0.45)" stroke-width="1.2"/>
+           <!-- Lower tier -->
+           <rect x="44" y="132" width="122" height="50" rx="6" fill="rgba(217,139,155,0.14)" stroke="#f0c99e" stroke-width="1.25"/>
+           <path d="M44 146 Q59 156 74 146 T105 146 T136 146 T166 146" stroke="rgba(246,239,230,0.65)" stroke-width="1.2" stroke-linecap="round"/>
+           <!-- Upper tier -->
+           <rect x="64" y="92" width="82" height="40" rx="5" fill="rgba(240,201,158,0.12)" stroke="#f0c99e" stroke-width="1.25"/>
+           <path d="M64 104 Q77 112 91 104 T119 104 T146 104" stroke="rgba(246,239,230,0.65)" stroke-width="1.2" stroke-linecap="round"/>
+           <!-- Candle -->
+           <rect x="101" y="60" width="8" height="32" rx="2" fill="rgba(246,239,230,0.9)" stroke="#f0c99e" stroke-width="1"/>
+           <line x1="105" y1="54" x2="105" y2="60" stroke="#f6efe6" stroke-width="1.3" stroke-linecap="round"/>
+           <!-- Flame -->
+           <g class="svg-flame" id="flame">
+             <path d="M105 29 C112 40 113 50 105 55 C97 50 98 40 105 29 Z" fill="#f7c873"/>
+             <path d="M105 38 C108 44 108 50 105 53 C102 50 102 44 105 38 Z" fill="#fff7e2"/>
+           </g>
+           <!-- Smoke after blow-out -->
+           <path class="svg-smoke" d="M105 52 C100 43 111 35 104 25 C99 18 108 11 103 4" stroke="rgba(246,239,230,0.65)" stroke-width="1.3" stroke-linecap="round"/>
+         </svg>
        </button>
      </div>
      <div class="wish-status" id="wishStatus" aria-live="polite"></div>`,
@@ -1013,11 +1612,11 @@ function cake() {
     const oy = rect.top + rect.height / 2;
     c.classList.add("out");
     setCandleGlow(false);
-    status.textContent = "Wish made ✨";
+    status.textContent = "Wish made.";
     status.classList.add("show");
     playChime("wish");
-    burst(ox, oy);
-    setTimeout(wish, 2000);
+    burst(ox, oy, 48);
+    setTimeout(wish, 1950);
   };
 }
 
@@ -1027,13 +1626,12 @@ function wish() {
   renderProgress(3);
 
   const miniButtons = MEMORIES.map((m, idx) =>
-    `<button class="mini-shot m${idx}" type="button" data-idx="${idx}" aria-label="Jump to memory ${idx + 1}">
+    `<button class="mini-shot m${idx}" type="button" data-idx="${idx}" aria-label="View memory ${idx + 1}">
        <img src="${m.photo}" alt="" style="object-position:${m.pos}">
      </button>`
   ).join("");
 
   stage.innerHTML = `<div class="scene">
-    <span class="pill-label">For you</span>
     <h1>Happy Birthday,<br><span id="name"></span></h1>
     <div class="mini-trio">${miniButtons}</div>
     <p>A birthday is one day. I'm celebrating you past it.</p>
@@ -1063,30 +1661,30 @@ function reason(i) {
   renderProgress(4);
 
   const mem = MEMORIES[i];
-  const nextLabel = i === MEMORIES.length - 1 ? "Read my letter →" : "Next →";
+  const nextLabel = i === MEMORIES.length - 1 ? "Read my letter" : "Next";
+  const indexLabel = `${String(i + 1).padStart(2, "0")} / ${String(MEMORIES.length).padStart(2, "0")}`;
 
   stage.innerHTML = `<div class="scene">
-    <span class="pill-label">Memory ${i + 1} of ${MEMORIES.length}</span>
+    <span class="step-index">${indexLabel}</span>
     <div class="polaroid-stage" id="pStage">
       <button class="polaroid-flip rot-${i % 3}" id="polaroid" type="button" aria-pressed="false" aria-label="Flip photo to read note on back">
         <div class="polaroid-face polaroid-front">
-          <span class="washi-tape" aria-hidden="true"></span>
           <div class="photo-frame" id="pic">
             <img id="img" alt="Memory ${i + 1}">
           </div>
           <p class="polaroid-caption" id="cap"></p>
         </div>
         <div class="polaroid-face polaroid-back">
-          <div class="wax-seal" aria-hidden="true">✦</div>
+          <div class="monogram-mark" aria-hidden="true" id="backMono"></div>
           <p class="back-note" id="backNote"></p>
-          <span class="flip-back-hint">Tap to flip back ↺</span>
+          <span class="flip-back-hint">Tap to turn back</span>
         </div>
       </button>
     </div>
-    <p class="peek-hint">Tap photo to peek at the back ↻</p>
-    <div class="card"><p id="r"></p></div>
+    <p class="peek-hint">Tap photo to read the back</p>
+    <div class="reason-box"><p id="r"></p></div>
     <div class="btn-row">
-      ${i > 0 ? `<button class="cta ghost" id="prevBtn" type="button">← Back</button>` : ""}
+      ${i > 0 ? `<button class="cta ghost" id="prevBtn" type="button">Back</button>` : ""}
       <button class="cta" id="nextBtn" type="button">${nextLabel}</button>
     </div>
   </div>`;
@@ -1098,6 +1696,7 @@ function reason(i) {
   img.src = mem.photo;
 
   document.getElementById("cap").textContent = mem.caption;
+  document.getElementById("backMono").textContent = (YOUR_NAME || "N").trim().charAt(0).toUpperCase();
   document.getElementById("backNote").textContent = mem.backNote;
   document.getElementById("r").textContent = mem.reason;
 
@@ -1110,13 +1709,12 @@ function reason(i) {
     if (!flipped) polaroid.style.transform = "";
   });
 
-  // Subtle pointer tilt on desktop hover when not flipped
   pStage.addEventListener("mousemove", e => {
     if (polaroid.classList.contains("is-flipped")) return;
     const rect = pStage.getBoundingClientRect();
     const dx = (e.clientX - rect.left) / rect.width - 0.5;
     const dy = (e.clientY - rect.top) / rect.height - 0.5;
-    polaroid.style.transform = `rotateX(${(-dy * 7).toFixed(2)}deg) rotateY(${(dx * 8).toFixed(2)}deg)`;
+    polaroid.style.transform = `rotateX(${(-dy * 6).toFixed(2)}deg) rotateY(${(dx * 7).toFixed(2)}deg)`;
   });
   pStage.addEventListener("mouseleave", () => {
     if (!polaroid.classList.contains("is-flipped")) polaroid.style.transform = "";
@@ -1147,16 +1745,16 @@ function letter() {
   ).join("");
 
   stage.innerHTML = `<div class="scene">
-    <span class="pill-label">Keepsake</span>
     <div class="collage">${collageHtml}</div>
-    <p class="collage-hint">Tap any photo to see it up close</p>
+    <p class="collage-hint">Tap a print to look closer</p>
     <div class="letter-card">
       <p id="l"></p>
       <p class="letter-sign" id="sign"></p>
     </div>
     <div class="btn-row">
-      <button class="cta" id="sparkleBtn" type="button">Make it sparkle ✨</button>
-      <button class="cta ghost" id="againBtn" type="button">Relive it</button>
+      <button class="cta" id="openJournalBtn" type="button">Open Your Journal</button>
+      <button class="cta ghost" id="sparkleBtn" type="button">More light</button>
+      <button class="cta ghost" id="againBtn" type="button">Replay</button>
     </div>
   </div>`;
 
@@ -1167,9 +1765,13 @@ function letter() {
     btn.onclick = () => openLightbox(Number(btn.dataset.idx));
   });
 
+  document.getElementById("openJournalBtn").onclick = () => {
+    playChime("step");
+    openJournal("write");
+  };
   document.getElementById("sparkleBtn").onclick = () => {
     playChime("sparkle");
-    burst();
+    burst(W / 2, H * 0.25, 42);
   };
   document.getElementById("againBtn").onclick = () => {
     playChime("step");
@@ -1177,19 +1779,24 @@ function letter() {
   };
 
   playChime("sparkle");
-  burst();
+  burst(W / 2, H * 0.22, 42);
 }
 
 // ----- Lightbox -----
 let lastFocused = null;
-function openLightbox(idx) {
-  const mem = MEMORIES[idx];
-  if (!mem) return;
+function openLightbox(itemOrIdx) {
+  const item = typeof itemOrIdx === "number"
+    ? (() => {
+        const mem = MEMORIES[itemOrIdx];
+        return mem ? { src: mem.photo, alt: mem.caption, caption: mem.caption, note: mem.backNote } : null;
+      })()
+    : itemOrIdx;
+  if (!item || !item.src) return;
   lastFocused = document.activeElement;
-  lbImg.src = mem.photo;
-  lbImg.alt = mem.caption;
-  lbCap.textContent = mem.caption;
-  lbNote.textContent = mem.backNote;
+  lbImg.src = item.src;
+  lbImg.alt = item.alt || item.caption || "Photo";
+  lbCap.textContent = item.caption || "";
+  lbNote.textContent = item.note || "";
   lightbox.hidden = false;
   requestAnimationFrame(() => lightbox.classList.add("open"));
   lbClose.focus();
@@ -1248,17 +1855,16 @@ stage.addEventListener("touchend", e => {
   }
 }, { passive: true });
 
-// ----- Stars, Shooting Stars, Lantern Motes & Confetti -----
+// ----- Restrained Starfield & Delicate Warm Embers -----
 const cv = document.getElementById("sky");
 const ctx = cv.getContext("2d");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let W = 0, H = 0;
-let stars = [], motes = [], bits = [], shootingStars = [];
-let nextShootAt = 2400;
+let stars = [], embers = [];
 let rafId = null;
 
 function scheduleDraw() {
-  if (rafId === null) {
+  if (rafId === null && appMode !== "journal") {
     rafId = requestAnimationFrame(draw);
   }
 }
@@ -1271,40 +1877,28 @@ function resize() {
   cv.height = Math.floor(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const starHues = ["#ffffff", "#fdf1e7", "#ffe7b8", "#f9d6df"];
-  stars = Array.from({ length: 130 }, (_, idx) => ({
+  const starHues = ["#ffffff", "#f6efe6", "#f5dec0"];
+  stars = Array.from({ length: 85 }, (_, idx) => ({
     x: Math.random() * W,
     y: Math.random() * H,
-    r: Math.random() * 1.45 + 0.35,
+    r: Math.random() * 1.15 + 0.3,
     t: Math.random() * 6.28,
     c: starHues[idx % starHues.length]
   }));
-
-  motes = Array.from({ length: 18 }, () => ({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    r: Math.random() * 2.2 + 1.1,
-    vy: -(Math.random() * 0.25 + 0.12),
-    vx: (Math.random() - 0.5) * 0.16,
-    a: Math.random() * 0.28 + 0.1
-  }));
 }
 
-function burst(ox = W / 2, oy = H / 2) {
-  const palette = ["#f4b98a", "#e88aa0", "#ffd86b", "#fdf1e7", "#f9c5d1"];
-  for (let i = 0; i < 150; i++) {
+function burst(ox = W / 2, oy = H / 2, count = 45) {
+  if (appMode === "journal") return;
+  const palette = ["#f0c99e", "#f7e6cf", "#d98b9b", "#ffdba8"];
+  for (let i = 0; i < count; i++) {
     const a = Math.random() * Math.PI * 2;
-    const s = Math.random() * 7.5 + 2.2;
-    bits.push({
-      x: ox,
-      y: oy,
-      vx: Math.cos(a) * s,
-      vy: Math.sin(a) * s - 3.2,
-      rot: Math.random() * 6.28,
-      vr: (Math.random() - 0.5) * 0.24,
-      w: Math.random() * 4 + 4,
-      h: Math.random() * 5 + 5,
-      star: i % 5 === 0,
+    const s = Math.random() * 2.8 + 0.9;
+    embers.push({
+      x: ox + (Math.random() - 0.5) * 40,
+      y: oy + (Math.random() - 0.5) * 20,
+      vx: Math.cos(a) * s * 0.85,
+      vy: Math.sin(a) * s * 0.55 - 1.4,
+      r: Math.random() * 1.9 + 0.9,
       life: 1,
       c: palette[i % palette.length]
     });
@@ -1312,108 +1906,1196 @@ function burst(ox = W / 2, oy = H / 2) {
   scheduleDraw();
 }
 
-function spawnShootingStar() {
-  const startX = Math.random() * W * 0.75 + W * 0.05;
-  const startY = Math.random() * H * 0.32 + 16;
-  const speed = Math.random() * 6 + 9;
-  const angle = Math.PI * (0.14 + Math.random() * 0.12);
-  shootingStars.push({
-    x: startX,
-    y: startY,
-    vx: Math.cos(angle) * speed,
-    vy: Math.sin(angle) * speed,
-    len: Math.random() * 55 + 65,
-    life: 1
-  });
-}
-
 function draw(time) {
   rafId = null;
+  if (appMode === "journal") {
+    ctx.clearRect(0, 0, W, H);
+    return;
+  }
+
   ctx.clearRect(0, 0, W, H);
 
   for (const s of stars) {
-    ctx.globalAlpha = reducedMotion ? 0.55 : (0.3 + 0.55 * Math.abs(Math.sin(time / 1250 + s.t)));
+    ctx.globalAlpha = reducedMotion ? 0.45 : (0.22 + 0.42 * Math.abs(Math.sin(time / 1600 + s.t)));
     ctx.fillStyle = s.c;
     ctx.beginPath();
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  if (!reducedMotion) {
-    for (const m of motes) {
-      m.y += m.vy;
-      m.x += m.vx + Math.sin(time / 2200 + m.y * 0.02) * 0.08;
-      if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
-      if (m.x < -10) m.x = W + 10;
-      if (m.x > W + 10) m.x = -10;
-      ctx.globalAlpha = m.a;
-      ctx.fillStyle = "#ffd89b";
-      ctx.beginPath();
-      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    if (time > nextShootAt) {
-      spawnShootingStar();
-      nextShootAt = time + 4800 + Math.random() * 5200;
-    }
-
-    shootingStars = shootingStars.filter(st => st.life > 0);
-    for (const st of shootingStars) {
-      st.x += st.vx;
-      st.y += st.vy;
-      st.life -= 0.022;
-      const mag = Math.hypot(st.vx, st.vy) || 1;
-      const tx = st.x - (st.vx / mag) * st.len;
-      const ty = st.y - (st.vy / mag) * st.len;
-      const grad = ctx.createLinearGradient(st.x, st.y, tx, ty);
-      grad.addColorStop(0, "rgba(255,248,235,0.95)");
-      grad.addColorStop(1, "rgba(244,185,138,0)");
-      ctx.globalAlpha = Math.max(st.life, 0);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(st.x, st.y);
-      ctx.lineTo(tx, ty);
-      ctx.stroke();
-    }
-  }
-
-  bits = bits.filter(b => b.life > 0);
-  for (const b of bits) {
-    b.x += b.vx;
+  embers = embers.filter(b => b.life > 0);
+  for (const b of embers) {
+    b.x += b.vx + Math.sin(time / 600 + b.y * 0.03) * 0.15;
     b.y += b.vy;
-    b.vy += 0.11;
+    b.vy -= 0.015;
     b.vx *= 0.985;
-    b.rot += b.vr;
-    b.life -= 0.0085;
-    ctx.save();
-    ctx.globalAlpha = Math.max(b.life, 0);
-    ctx.translate(b.x, b.y);
-    ctx.rotate(b.rot);
+    b.life -= 0.011;
+    ctx.globalAlpha = Math.max(b.life, 0) * 0.85;
     ctx.fillStyle = b.c;
-    if (b.star) {
-      ctx.beginPath();
-      ctx.arc(0, 0, b.w * 0.45, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
-    }
-    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   ctx.globalAlpha = 1;
-  if (!reducedMotion || bits.length > 0) {
+  if (!reducedMotion || embers.length > 0) {
     scheduleDraw();
   }
 }
+
+// ===== Daily Journal (Cream Cotton Paper) =====
+const MOODS = [
+  { id: "warm", label: "Warm" },
+  { id: "calm", label: "Calm" },
+  { id: "grateful", label: "Grateful" },
+  { id: "tender", label: "Tender" },
+  { id: "tired", label: "Tired" },
+  { id: "heavy", label: "Heavy" }
+];
+const LEGACY_MOODS = {
+  radiant: "Radiant",
+  peaceful: "Peaceful",
+  soft: "Soft"
+};
+const MAX_PHOTOS_PER_ENTRY = 6;
+const JOURNAL_DB_NAME = "gloria_daily_journal_v1";
+const JOURNAL_STORE = "entries";
+const JOURNAL_LS_KEY = "gloria_daily_journal_fallback_v1";
+
+function pad2(n) {
+  return String(n).padStart(2, "0");
+}
+
+function localDateKey(d = new Date()) {
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+function parseLocalDate(key) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key || "");
+  if (!m) return new Date();
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
+}
+
+function shiftDateKey(key, deltaDays) {
+  const d = parseLocalDate(key);
+  d.setDate(d.getDate() + deltaDays);
+  return localDateKey(d);
+}
+
+function formatMonthDay(key) {
+  const d = parseLocalDate(key);
+  return d.toLocaleDateString(undefined, { month: "long", day: "numeric" });
+}
+
+function formatWeekdayYear(key) {
+  const d = parseLocalDate(key);
+  return d.toLocaleDateString(undefined, { weekday: "long", year: "numeric" });
+}
+
+function formatDisplayDate(key) {
+  const d = parseLocalDate(key);
+  return d.toLocaleDateString(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  });
+}
+
+function formatShortDate(key) {
+  const d = parseLocalDate(key);
+  return d.toLocaleDateString(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  });
+}
+
+function getTimeGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return "Good morning";
+  if (h < 17) return "Good afternoon";
+  return "Good evening";
+}
+
+function moodLabel(moodId) {
+  if (!moodId) return "";
+  const found = MOODS.find(m => m.id === moodId);
+  if (found) return found.label;
+  return LEGACY_MOODS[moodId] || moodId;
+}
+
+const JournalDB = (() => {
+  let dbPromise = null;
+
+  function readFallbackMap() {
+    try {
+      const raw = localStorage.getItem(JOURNAL_LS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function writeFallbackMap(map) {
+    try {
+      localStorage.setItem(JOURNAL_LS_KEY, JSON.stringify(map));
+    } catch {
+      // ignore storage quota errors in fallback
+    }
+  }
+
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    if (!("indexedDB" in window)) return Promise.reject(new Error("No IndexedDB"));
+    dbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(JOURNAL_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(JOURNAL_STORE)) {
+          db.createObjectStore(JOURNAL_STORE, { keyPath: "date" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("IndexedDB open failed"));
+    });
+    return dbPromise;
+  }
+
+  async function getAllEntries() {
+    try {
+      const db = await openDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(JOURNAL_STORE, "readonly");
+        const store = tx.objectStore(JOURNAL_STORE);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          const map = {};
+          for (const item of req.result || []) {
+            if (item && item.date) map[item.date] = item;
+          }
+          resolve(map);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    } catch {
+      return readFallbackMap();
+    }
+  }
+
+  async function putEntry(entry) {
+    try {
+      const db = await openDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(JOURNAL_STORE, "readwrite");
+        tx.objectStore(JOURNAL_STORE).put(entry);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {
+      const map = readFallbackMap();
+      map[entry.date] = entry;
+      writeFallbackMap(map);
+    }
+  }
+
+  async function deleteEntry(dateKey) {
+    try {
+      const db = await openDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(JOURNAL_STORE, "readwrite");
+        tx.objectStore(JOURNAL_STORE).delete(dateKey);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {
+      const map = readFallbackMap();
+      delete map[dateKey];
+      writeFallbackMap(map);
+    }
+  }
+
+  return { getAllEntries, putEntry, deleteEntry };
+})();
+
+function compressImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const maxSide = 1200;
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const cctx = canvas.getContext("2d");
+        cctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        URL.revokeObjectURL(url);
+        resolve(dataUrl);
+      } catch (err) {
+        URL.revokeObjectURL(url);
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not load image"));
+    };
+    img.src = url;
+  });
+}
+
+let appMode = "birthday";
+let journalState = {
+  tab: "write",
+  dateKey: localDateKey(),
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth(),
+  calSelected: localDateKey(),
+  search: "",
+  filterMood: "all",
+  filterFav: false,
+  entries: {},
+  toast: ""
+};
+let saveTimer = null;
+let flushPendingSave = null;
+
+function setModeUI(mode) {
+  appMode = mode;
+  document.body.classList.toggle("mode-journal", mode === "journal");
+  modeBirthdayBtn.setAttribute("aria-selected", String(mode === "birthday"));
+  modeJournalBtn.setAttribute("aria-selected", String(mode === "journal"));
+  if (mode === "birthday") {
+    scheduleDraw();
+  }
+}
+
+async function switchToBirthday() {
+  if (flushPendingSave) await flushPendingSave();
+  setModeUI("birthday");
+  if (window.location.hash === "#journal") {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+  intro();
+}
+
+async function openJournal(initialTab = "write", dateKey = localDateKey()) {
+  setModeUI("journal");
+  setCandleGlow(false);
+  activeView = "journal";
+  if (window.location.hash !== "#journal") {
+    history.replaceState(null, "", "#journal");
+  }
+  journalState.tab = initialTab;
+  journalState.dateKey = dateKey || localDateKey();
+  const d = parseLocalDate(journalState.dateKey);
+  journalState.calYear = d.getFullYear();
+  journalState.calMonth = d.getMonth();
+  journalState.calSelected = journalState.dateKey;
+  journalState.entries = await JournalDB.getAllEntries();
+  renderJournalShell();
+}
+
+modeBirthdayBtn.addEventListener("click", () => {
+  if (appMode === "birthday") return;
+  playChime("step");
+  switchToBirthday();
+});
+
+modeJournalBtn.addEventListener("click", () => {
+  if (appMode === "journal") return;
+  playChime("step");
+  openJournal("write");
+});
+
+function hasEntryContent(entry) {
+  return Boolean(
+    (entry.mood && entry.mood.trim()) ||
+    (entry.highlight && entry.highlight.trim()) ||
+    (entry.body && entry.body.trim()) ||
+    (entry.photos && entry.photos.length > 0) ||
+    entry.starred
+  );
+}
+
+function getPromptForDate(dateKey, savedPrompt) {
+  if (savedPrompt) return savedPrompt;
+  let hash = 0;
+  for (let i = 0; i < dateKey.length; i++) hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
+  return JOURNAL_PROMPTS[hash % JOURNAL_PROMPTS.length];
+}
+
+function renderJournalShell() {
+  const count = Object.keys(journalState.entries).length;
+
+  stage.innerHTML = `<div class="scene paper-sheet">
+    <div class="j-header">
+      <div>
+        <h1 class="j-greeting" id="jGreeting"></h1>
+        <p class="j-subtitle">Private pages, saved only on this device.</p>
+      </div>
+      <div class="j-pages-count" id="jPagesCount"></div>
+    </div>
+    <div class="j-tabs" role="tablist" aria-label="Journal views">
+      <button class="j-tab" id="tabWrite" type="button" role="tab" aria-selected="${journalState.tab === "write"}">Today</button>
+      <button class="j-tab" id="tabTimeline" type="button" role="tab" aria-selected="${journalState.tab === "timeline"}">Pages</button>
+      <button class="j-tab" id="tabCalendar" type="button" role="tab" aria-selected="${journalState.tab === "calendar"}">Calendar</button>
+    </div>
+    <div id="jPanel"></div>
+    <div class="j-sheet-footer">
+      <div class="j-backup-links">
+        <button class="j-text-link muted" id="jExportBtn" type="button">Export backup</button>
+        <button class="j-text-link muted" id="jImportBtn" type="button">Import backup</button>
+        <input id="jImportInput" type="file" accept="application/json,.json" hidden>
+      </div>
+      <span class="j-toast" id="jToast" aria-live="polite"></span>
+    </div>
+  </div>`;
+
+  document.getElementById("jGreeting").textContent = `${getTimeGreeting()}, ${HER_NAME}`;
+  document.getElementById("jPagesCount").textContent = count > 0 ? `${count} ${count === 1 ? "page" : "pages"}` : "";
+  document.getElementById("jToast").textContent = journalState.toast || "";
+
+  document.getElementById("tabWrite").onclick = async () => {
+    if (flushPendingSave) await flushPendingSave();
+    journalState.tab = "write";
+    renderJournalShell();
+  };
+  document.getElementById("tabTimeline").onclick = async () => {
+    if (flushPendingSave) await flushPendingSave();
+    journalState.tab = "timeline";
+    renderJournalShell();
+  };
+  document.getElementById("tabCalendar").onclick = async () => {
+    if (flushPendingSave) await flushPendingSave();
+    journalState.tab = "calendar";
+    renderJournalShell();
+  };
+
+  document.getElementById("jExportBtn").onclick = exportJournalBackup;
+  const importInput = document.getElementById("jImportInput");
+  document.getElementById("jImportBtn").onclick = () => importInput.click();
+  importInput.onchange = async () => {
+    const file = importInput.files && importInput.files[0];
+    if (!file) return;
+    await importJournalBackup(file);
+    importInput.value = "";
+  };
+
+  if (journalState.tab === "write") renderJournalWrite(journalState.dateKey);
+  else if (journalState.tab === "timeline") renderJournalTimeline();
+  else renderJournalCalendar(journalState.calYear, journalState.calMonth);
+}
+
+function updatePagesCount() {
+  const el = document.getElementById("jPagesCount");
+  if (!el) return;
+  const count = Object.keys(journalState.entries).length;
+  el.textContent = count > 0 ? `${count} ${count === 1 ? "page" : "pages"}` : "";
+}
+
+function setToast(msg) {
+  journalState.toast = msg;
+  const toastEl = document.getElementById("jToast");
+  if (toastEl) toastEl.textContent = msg;
+}
+
+function renderJournalWrite(dateKey) {
+  journalState.dateKey = dateKey;
+  const existing = journalState.entries[dateKey];
+  const draft = existing
+    ? {
+        date: dateKey,
+        mood: existing.mood || "",
+        prompt: existing.prompt || getPromptForDate(dateKey, ""),
+        highlight: existing.highlight || "",
+        body: existing.body || "",
+        photos: Array.isArray(existing.photos) ? existing.photos.map(p => ({ ...p })) : [],
+        starred: Boolean(existing.starred),
+        createdAt: existing.createdAt || Date.now(),
+        updatedAt: existing.updatedAt || Date.now()
+      }
+    : {
+        date: dateKey,
+        mood: "",
+        prompt: getPromptForDate(dateKey, ""),
+        highlight: "",
+        body: "",
+        photos: [],
+        starred: false,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+
+  const today = localDateKey();
+  const isToday = dateKey === today;
+  const panel = document.getElementById("jPanel");
+
+  const moodWordsHtml = MOODS.map(m =>
+    `<button class="j-mood-word" type="button" data-mood="${m.id}" aria-pressed="${draft.mood === m.id}">${m.label}</button>`
+  ).join("");
+
+  panel.innerHTML = `
+    <div class="j-date-bar">
+      <div class="j-date-main">
+        <div class="j-date-day" id="jDateDay"></div>
+        <div class="j-date-sub">
+          <span id="jDateSub"></span>
+          ${!isToday ? `<button class="j-text-link" id="jTodayBtn" type="button">Return to today</button>` : ""}
+        </div>
+      </div>
+      <div class="j-date-actions">
+        <button class="j-icon-btn" id="jPrevDay" type="button" aria-label="Previous day">${SVG.chevLeft}</button>
+        <label class="j-date-picker-wrap" title="Choose a date">
+          <span class="j-icon-btn" aria-hidden="true">${SVG.calendar}</span>
+          <input class="j-date-input" id="jDateInput" type="date" aria-label="Choose entry date">
+        </label>
+        <button class="j-icon-btn" id="jNextDay" type="button" aria-label="Next day">${SVG.chevRight}</button>
+        <button class="j-icon-btn ${draft.starred ? "bookmarked" : ""}" id="jStarBtn" type="button" aria-pressed="${draft.starred}" aria-label="Bookmark this page">${SVG.bookmark}</button>
+      </div>
+    </div>
+
+    <div class="j-mood-row" id="jMoods">
+      <span class="j-row-label">Mood</span>
+      ${moodWordsHtml}
+    </div>
+
+    <div class="j-prompt-row">
+      <p class="j-prompt-text" id="jPromptText"></p>
+      <div class="j-prompt-links">
+        <button class="j-text-link muted" id="jShufflePrompt" type="button">Another</button>
+        <button class="j-text-link" id="jUsePrompt" type="button">Use</button>
+      </div>
+    </div>
+
+    <div class="j-highlight-block">
+      <label class="j-field-label" for="jHighlight">One good thing today</label>
+      <textarea class="j-underline-input" id="jHighlight" rows="1" placeholder="A small kindness, a quiet moment, something worth keeping..."></textarea>
+    </div>
+
+    <div class="j-body-block">
+      <textarea class="j-paper-textarea" id="jBody" rows="8" placeholder="Write as much or as little as you want..."></textarea>
+    </div>
+
+    <div class="j-photos-block">
+      <div class="j-photos-head">
+        <button class="j-add-photo-btn" id="jAddPhotosBtn" type="button">${SVG.camera}<span>Add photo</span></button>
+        <span class="j-pages-count" id="jPhotoCount"></span>
+        <input id="jPhotoInput" type="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="j-photo-grid" id="jPhotoGrid"></div>
+    </div>
+
+    <div class="j-save-bar">
+      <div class="j-meta-left">
+        <span id="jWordCount">0 words</span>
+        <span aria-hidden="true">·</span>
+        <span id="jSaveStatus">${existing ? "Saved" : "Blank page"}</span>
+      </div>
+      <div class="j-save-actions">
+        ${existing ? `<button class="j-delete-link" id="jDeleteBtn" type="button">Delete</button>` : ""}
+        <button class="j-save-btn" id="jSaveBtn" type="button">Save page</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("jDateDay").textContent = formatMonthDay(dateKey);
+  document.getElementById("jDateSub").textContent = formatWeekdayYear(dateKey);
+  const dateInput = document.getElementById("jDateInput");
+  dateInput.value = dateKey;
+  document.getElementById("jPromptText").textContent = draft.prompt;
+  const highlightEl = document.getElementById("jHighlight");
+  const bodyEl = document.getElementById("jBody");
+  highlightEl.value = draft.highlight;
+  bodyEl.value = draft.body;
+
+  const saveStatusEl = document.getElementById("jSaveStatus");
+  const wordCountEl = document.getElementById("jWordCount");
+  const photoCountEl = document.getElementById("jPhotoCount");
+  const photoGridEl = document.getElementById("jPhotoGrid");
+  const starBtn = document.getElementById("jStarBtn");
+
+  function autoSizeHighlight() {
+    highlightEl.style.height = "auto";
+    highlightEl.style.height = highlightEl.scrollHeight + "px";
+  }
+  autoSizeHighlight();
+
+  function refreshWordCount() {
+    const text = bodyEl.value.trim();
+    const words = text ? text.split(/\s+/).length : 0;
+    wordCountEl.textContent = `${words} ${words === 1 ? "word" : "words"}`;
+  }
+
+  async function persistDraft(explicit = false) {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
+    draft.highlight = highlightEl.value;
+    draft.body = bodyEl.value;
+    draft.updatedAt = Date.now();
+
+    if (!hasEntryContent(draft)) {
+      if (explicit) {
+        saveStatusEl.textContent = "Write a line or add a photo first";
+      }
+      return;
+    }
+
+    await JournalDB.putEntry({ ...draft, photos: draft.photos.map(p => ({ ...p })) });
+    journalState.entries[dateKey] = { ...draft, photos: draft.photos.map(p => ({ ...p })) };
+    updatePagesCount();
+    const t = new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    saveStatusEl.textContent = `Saved · ${t}`;
+    ensureDeleteButtonVisible();
+  }
+
+  function scheduleAutoSave() {
+    saveStatusEl.textContent = "Saving...";
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { persistDraft(false); }, 650);
+  }
+
+  flushPendingSave = async () => {
+    if (saveTimer) {
+      await persistDraft(false);
+    }
+    flushPendingSave = null;
+  };
+
+  function ensureDeleteButtonVisible() {
+    const actionsEl = panel.querySelector(".j-save-actions");
+    if (!actionsEl || document.getElementById("jDeleteBtn")) return;
+    const del = document.createElement("button");
+    del.className = "j-delete-link";
+    del.id = "jDeleteBtn";
+    del.type = "button";
+    del.textContent = "Delete";
+    actionsEl.prepend(del);
+    wireDeleteButton(del);
+  }
+
+  let deleteConfirming = false;
+  function wireDeleteButton(btn) {
+    if (!btn) return;
+    btn.onclick = async () => {
+      if (!deleteConfirming) {
+        deleteConfirming = true;
+        btn.classList.add("confirming");
+        btn.textContent = "Confirm delete";
+        setTimeout(() => {
+          if (document.body.contains(btn) && deleteConfirming) {
+            deleteConfirming = false;
+            btn.classList.remove("confirming");
+            btn.textContent = "Delete";
+          }
+        }, 3500);
+        return;
+      }
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+      await JournalDB.deleteEntry(dateKey);
+      delete journalState.entries[dateKey];
+      updatePagesCount();
+      setToast("Page removed");
+      renderJournalWrite(dateKey);
+    };
+  }
+
+  function renderPhotoGrid() {
+    photoGridEl.innerHTML = "";
+    photoCountEl.textContent = draft.photos.length > 0 ? `${draft.photos.length} of ${MAX_PHOTOS_PER_ENTRY}` : "";
+    draft.photos.forEach((p, idx) => {
+      const card = document.createElement("div");
+      card.className = "j-print";
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "j-print-del";
+      delBtn.type = "button";
+      delBtn.setAttribute("aria-label", "Remove photo");
+      delBtn.textContent = "×";
+      delBtn.onclick = () => {
+        draft.photos.splice(idx, 1);
+        renderPhotoGrid();
+        scheduleAutoSave();
+      };
+
+      const imgBtn = document.createElement("button");
+      imgBtn.className = "j-print-img-btn";
+      imgBtn.type = "button";
+      imgBtn.setAttribute("aria-label", "View attached photo full size");
+      const img = document.createElement("img");
+      img.src = p.dataUrl;
+      img.alt = p.caption || `Snapshot ${idx + 1}`;
+      imgBtn.appendChild(img);
+      imgBtn.onclick = () => openLightbox({
+        src: p.dataUrl,
+        alt: p.caption || "Journal snapshot",
+        caption: p.caption || formatShortDate(dateKey),
+        note: draft.highlight || formatDisplayDate(dateKey)
+      });
+
+      const capInput = document.createElement("input");
+      capInput.className = "j-print-cap";
+      capInput.type = "text";
+      capInput.placeholder = "Caption...";
+      capInput.maxLength = 70;
+      capInput.value = p.caption || "";
+      capInput.addEventListener("input", () => {
+        p.caption = capInput.value;
+        scheduleAutoSave();
+      });
+
+      card.appendChild(delBtn);
+      card.appendChild(imgBtn);
+      card.appendChild(capInput);
+      photoGridEl.appendChild(card);
+    });
+  }
+
+  wireDeleteButton(document.getElementById("jDeleteBtn"));
+  refreshWordCount();
+  renderPhotoGrid();
+
+  document.getElementById("jPrevDay").onclick = async () => {
+    if (flushPendingSave) await flushPendingSave();
+    renderJournalWrite(shiftDateKey(dateKey, -1));
+  };
+  document.getElementById("jNextDay").onclick = async () => {
+    if (flushPendingSave) await flushPendingSave();
+    renderJournalWrite(shiftDateKey(dateKey, 1));
+  };
+  const todayBtn = document.getElementById("jTodayBtn");
+  if (todayBtn) {
+    todayBtn.onclick = async () => {
+      if (flushPendingSave) await flushPendingSave();
+      renderJournalWrite(localDateKey());
+    };
+  }
+  dateInput.onchange = async () => {
+    if (dateInput.value) {
+      if (flushPendingSave) await flushPendingSave();
+      renderJournalWrite(dateInput.value);
+    }
+  };
+
+  starBtn.onclick = () => {
+    draft.starred = !draft.starred;
+    starBtn.classList.toggle("bookmarked", draft.starred);
+    starBtn.setAttribute("aria-pressed", String(draft.starred));
+    scheduleAutoSave();
+  };
+
+  document.getElementById("jMoods").querySelectorAll(".j-mood-word").forEach(btn => {
+    btn.onclick = () => {
+      const m = btn.dataset.mood;
+      draft.mood = draft.mood === m ? "" : m;
+      document.getElementById("jMoods").querySelectorAll(".j-mood-word").forEach(b => {
+        b.setAttribute("aria-pressed", String(b.dataset.mood === draft.mood));
+      });
+      scheduleAutoSave();
+    };
+  });
+
+  document.getElementById("jShufflePrompt").onclick = () => {
+    const others = JOURNAL_PROMPTS.filter(p => p !== draft.prompt);
+    draft.prompt = others[Math.floor(Math.random() * others.length)] || JOURNAL_PROMPTS[0];
+    document.getElementById("jPromptText").textContent = draft.prompt;
+    if (hasEntryContent(draft)) scheduleAutoSave();
+  };
+
+  document.getElementById("jUsePrompt").onclick = () => {
+    const existingText = bodyEl.value.trim();
+    const insertion = draft.prompt + "\n\n";
+    bodyEl.value = existingText ? `${existingText}\n\n${insertion}` : insertion;
+    bodyEl.focus();
+    refreshWordCount();
+    scheduleAutoSave();
+  };
+
+  highlightEl.addEventListener("input", () => {
+    autoSizeHighlight();
+    scheduleAutoSave();
+  });
+  bodyEl.addEventListener("input", () => {
+    refreshWordCount();
+    scheduleAutoSave();
+  });
+
+  const photoInput = document.getElementById("jPhotoInput");
+  document.getElementById("jAddPhotosBtn").onclick = () => photoInput.click();
+  photoInput.onchange = async () => {
+    const files = Array.from(photoInput.files || []);
+    if (!files.length) return;
+    const room = MAX_PHOTOS_PER_ENTRY - draft.photos.length;
+    if (room <= 0) {
+      setToast(`Up to ${MAX_PHOTOS_PER_ENTRY} photos per page`);
+      photoInput.value = "";
+      return;
+    }
+    saveStatusEl.textContent = "Adding photo...";
+    for (const file of files.slice(0, room)) {
+      try {
+        const dataUrl = await compressImageFile(file);
+        draft.photos.push({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          dataUrl,
+          caption: ""
+        });
+      } catch {
+        setToast("Could not read one photo");
+      }
+    }
+    photoInput.value = "";
+    renderPhotoGrid();
+    await persistDraft(false);
+  };
+
+  document.getElementById("jSaveBtn").onclick = async () => {
+    await persistDraft(true);
+    if (hasEntryContent(draft)) playChime("step");
+  };
+}
+
+function renderJournalTimeline() {
+  const panel = document.getElementById("jPanel");
+  const filterWordsHtml = [
+    `<button class="j-mood-word" type="button" data-filter="all" aria-pressed="${!journalState.filterFav && journalState.filterMood === "all"}">All</button>`,
+    `<button class="j-mood-word" type="button" data-filter="fav" aria-pressed="${journalState.filterFav}">Bookmarked</button>`,
+    ...MOODS.map(m =>
+      `<button class="j-mood-word" type="button" data-mood="${m.id}" aria-pressed="${!journalState.filterFav && journalState.filterMood === m.id}">${m.label}</button>`
+    )
+  ].join("");
+
+  panel.innerHTML = `
+    <div class="j-filter-row">
+      <div class="j-search-wrap">
+        ${SVG.search}
+        <input class="j-search-input" id="jSearchInput" type="search" placeholder="Search pages, highlights, or captions...">
+      </div>
+      <div class="j-filter-words" id="jFilterPills">${filterWordsHtml}</div>
+    </div>
+    <div id="jTimelineList"></div>
+  `;
+
+  const searchInput = document.getElementById("jSearchInput");
+  searchInput.value = journalState.search;
+  const listEl = document.getElementById("jTimelineList");
+
+  function drawList() {
+    listEl.innerHTML = "";
+    const q = journalState.search.trim().toLowerCase();
+    const all = Object.values(journalState.entries).sort((a, b) => b.date.localeCompare(a.date));
+    const filtered = all.filter(e => {
+      if (journalState.filterFav && !e.starred) return false;
+      if (!journalState.filterFav && journalState.filterMood !== "all" && e.mood !== journalState.filterMood) return false;
+      if (!q) return true;
+      const caps = (e.photos || []).map(p => p.caption || "").join(" ");
+      const hay = `${e.date} ${e.highlight || ""} ${e.body || ""} ${caps} ${moodLabel(e.mood)}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (all.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "j-empty";
+      const h = document.createElement("h2");
+      h.textContent = "Your pages are waiting";
+      const p = document.createElement("p");
+      p.textContent = "Start with one small highlight, a few lines, or a photograph from today.";
+      const btn = document.createElement("button");
+      btn.className = "j-save-btn";
+      btn.type = "button";
+      btn.textContent = "Write today's page";
+      btn.onclick = () => {
+        journalState.tab = "write";
+        journalState.dateKey = localDateKey();
+        renderJournalShell();
+      };
+      empty.appendChild(h);
+      empty.appendChild(p);
+      empty.appendChild(btn);
+      listEl.appendChild(empty);
+      return;
+    }
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "j-empty";
+      const p = document.createElement("p");
+      p.textContent = "No pages match that search.";
+      empty.appendChild(p);
+      listEl.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(entry => {
+      const item = document.createElement("article");
+      item.className = "j-page-item";
+
+      const head = document.createElement("div");
+      head.className = "j-entry-head";
+
+      const dateEl = document.createElement("div");
+      dateEl.className = "j-entry-date";
+      dateEl.textContent = formatShortDate(entry.date);
+
+      const meta = document.createElement("div");
+      meta.className = "j-entry-meta";
+
+      if (entry.mood) {
+        const tag = document.createElement("span");
+        tag.className = "j-mood-italic";
+        tag.textContent = moodLabel(entry.mood);
+        meta.appendChild(tag);
+      }
+
+      const starBtn = document.createElement("button");
+      starBtn.className = "j-icon-btn" + (entry.starred ? " bookmarked" : "");
+      starBtn.type = "button";
+      starBtn.setAttribute("aria-label", "Toggle bookmark");
+      starBtn.innerHTML = SVG.bookmark;
+      starBtn.onclick = async () => {
+        entry.starred = !entry.starred;
+        entry.updatedAt = Date.now();
+        await JournalDB.putEntry(entry);
+        journalState.entries[entry.date] = entry;
+        drawList();
+      };
+      meta.appendChild(starBtn);
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "j-text-link";
+      editBtn.type = "button";
+      editBtn.textContent = "Edit";
+      editBtn.onclick = () => {
+        journalState.tab = "write";
+        journalState.dateKey = entry.date;
+        renderJournalShell();
+      };
+      meta.appendChild(editBtn);
+
+      head.appendChild(dateEl);
+      head.appendChild(meta);
+      item.appendChild(head);
+
+      if (entry.highlight && entry.highlight.trim()) {
+        const qBox = document.createElement("div");
+        qBox.className = "j-highlight-line";
+        qBox.textContent = entry.highlight;
+        item.appendChild(qBox);
+      }
+
+      if (entry.body && entry.body.trim()) {
+        const bodyP = document.createElement("p");
+        bodyP.className = "j-entry-body";
+        bodyP.textContent = entry.body;
+        item.appendChild(bodyP);
+      }
+
+      if (entry.photos && entry.photos.length) {
+        const strip = document.createElement("div");
+        strip.className = "j-thumb-strip";
+        entry.photos.forEach(p => {
+          const btn = document.createElement("button");
+          btn.className = "j-thumb";
+          btn.type = "button";
+          btn.setAttribute("aria-label", "View photo full size");
+          const img = document.createElement("img");
+          img.src = p.dataUrl;
+          img.alt = p.caption || formatShortDate(entry.date);
+          btn.appendChild(img);
+          btn.onclick = () => openLightbox({
+            src: p.dataUrl,
+            alt: p.caption || formatShortDate(entry.date),
+            caption: p.caption || formatShortDate(entry.date),
+            note: entry.highlight || formatDisplayDate(entry.date)
+          });
+          strip.appendChild(btn);
+        });
+        item.appendChild(strip);
+      }
+
+      listEl.appendChild(item);
+    });
+  }
+
+  searchInput.addEventListener("input", () => {
+    journalState.search = searchInput.value;
+    drawList();
+  });
+
+  document.getElementById("jFilterPills").querySelectorAll(".j-mood-word").forEach(btn => {
+    btn.onclick = () => {
+      if (btn.dataset.filter === "all") {
+        journalState.filterFav = false;
+        journalState.filterMood = "all";
+      } else if (btn.dataset.filter === "fav") {
+        journalState.filterFav = !journalState.filterFav;
+        if (journalState.filterFav) journalState.filterMood = "all";
+      } else if (btn.dataset.mood) {
+        journalState.filterFav = false;
+        journalState.filterMood = journalState.filterMood === btn.dataset.mood ? "all" : btn.dataset.mood;
+      }
+      renderJournalTimeline();
+    };
+  });
+
+  drawList();
+}
+
+function renderJournalCalendar(year, month) {
+  journalState.calYear = year;
+  journalState.calMonth = month;
+  const panel = document.getElementById("jPanel");
+  const monthLabel = new Date(year, month, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+  const firstDow = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const today = localDateKey();
+
+  panel.innerHTML = `
+    <div class="j-cal-head">
+      <button class="j-icon-btn" id="calPrev" type="button" aria-label="Previous month">${SVG.chevLeft}</button>
+      <div style="display:flex;align-items:baseline;gap:12px">
+        <span class="j-cal-month" id="calMonthLabel"></span>
+        <button class="j-text-link" id="calTodayBtn" type="button">Today</button>
+      </div>
+      <button class="j-icon-btn" id="calNext" type="button" aria-label="Next month">${SVG.chevRight}</button>
+    </div>
+    <div class="j-cal-weekdays">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    <div class="j-cal-grid" id="calGrid"></div>
+    <div class="j-cal-preview" id="calPreview"></div>
+  `;
+
+  document.getElementById("calMonthLabel").textContent = monthLabel;
+  const grid = document.getElementById("calGrid");
+  const preview = document.getElementById("calPreview");
+
+  function drawPreview(selectedKey) {
+    preview.innerHTML = "";
+    const entry = journalState.entries[selectedKey];
+    const head = document.createElement("div");
+    head.className = "j-entry-head";
+    const title = document.createElement("div");
+    title.className = "j-entry-date";
+    title.textContent = formatDisplayDate(selectedKey);
+    head.appendChild(title);
+
+    if (entry && entry.mood) {
+      const tag = document.createElement("span");
+      tag.className = "j-mood-italic";
+      tag.textContent = moodLabel(entry.mood);
+      head.appendChild(tag);
+    }
+    preview.appendChild(head);
+
+    if (!entry) {
+      const p = document.createElement("p");
+      p.className = "j-entry-body";
+      p.style.color = "var(--ink-muted)";
+      p.textContent = "No page written for this day yet.";
+      const btn = document.createElement("button");
+      btn.className = "j-save-btn";
+      btn.type = "button";
+      btn.textContent = "Write for this day";
+      btn.onclick = () => {
+        journalState.tab = "write";
+        journalState.dateKey = selectedKey;
+        renderJournalShell();
+      };
+      preview.appendChild(p);
+      preview.appendChild(btn);
+      return;
+    }
+
+    if (entry.highlight && entry.highlight.trim()) {
+      const qBox = document.createElement("div");
+      qBox.className = "j-highlight-line";
+      qBox.textContent = entry.highlight;
+      preview.appendChild(qBox);
+    }
+    if (entry.body && entry.body.trim()) {
+      const excerpt = entry.body.length > 240 ? entry.body.slice(0, 240).trimEnd() + "..." : entry.body;
+      const p = document.createElement("p");
+      p.className = "j-entry-body";
+      p.textContent = excerpt;
+      preview.appendChild(p);
+    }
+    if (entry.photos && entry.photos.length) {
+      const strip = document.createElement("div");
+      strip.className = "j-thumb-strip";
+      entry.photos.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "j-thumb";
+        btn.type = "button";
+        const img = document.createElement("img");
+        img.src = p.dataUrl;
+        img.alt = p.caption || formatShortDate(selectedKey);
+        btn.appendChild(img);
+        btn.onclick = () => openLightbox({
+          src: p.dataUrl,
+          alt: p.caption || formatShortDate(selectedKey),
+          caption: p.caption || formatShortDate(selectedKey),
+          note: entry.highlight || formatDisplayDate(selectedKey)
+        });
+        strip.appendChild(btn);
+      });
+      preview.appendChild(strip);
+    }
+    const editBtn = document.createElement("button");
+    editBtn.className = "j-save-btn";
+    editBtn.type = "button";
+    editBtn.textContent = "Open page";
+    editBtn.onclick = () => {
+      journalState.tab = "write";
+      journalState.dateKey = selectedKey;
+      renderJournalShell();
+    };
+    preview.appendChild(editBtn);
+  }
+
+  for (let b = 0; b < firstDow; b++) {
+    const blank = document.createElement("span");
+    blank.className = "j-cal-cell j-cal-blank";
+    grid.appendChild(blank);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const key = `${year}-${pad2(month + 1)}-${pad2(day)}`;
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "j-cal-cell" +
+      (key === today ? " is-today" : "") +
+      (key === journalState.calSelected ? " is-selected" : "");
+    const num = document.createElement("span");
+    num.textContent = String(day);
+    cell.appendChild(num);
+
+    if (journalState.entries[key]) {
+      const dot = document.createElement("span");
+      dot.className = "j-cal-dot";
+      dot.setAttribute("aria-label", "Has journal page");
+      cell.appendChild(dot);
+    }
+
+    cell.onclick = () => {
+      journalState.calSelected = key;
+      grid.querySelectorAll(".j-cal-cell").forEach(c => c.classList.remove("is-selected"));
+      cell.classList.add("is-selected");
+      drawPreview(key);
+    };
+    grid.appendChild(cell);
+  }
+
+  document.getElementById("calPrev").onclick = () => {
+    const prev = new Date(year, month - 1, 1);
+    renderJournalCalendar(prev.getFullYear(), prev.getMonth());
+  };
+  document.getElementById("calNext").onclick = () => {
+    const next = new Date(year, month + 1, 1);
+    renderJournalCalendar(next.getFullYear(), next.getMonth());
+  };
+  document.getElementById("calTodayBtn").onclick = () => {
+    const now = new Date();
+    journalState.calSelected = localDateKey(now);
+    renderJournalCalendar(now.getFullYear(), now.getMonth());
+  };
+
+  drawPreview(journalState.calSelected);
+}
+
+async function exportJournalBackup() {
+  const entries = Object.values(await JournalDB.getAllEntries()).sort((a, b) => a.date.localeCompare(b.date));
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    entries
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `gloria-journal-backup-${localDateKey()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  setToast(`Exported ${entries.length} ${entries.length === 1 ? "page" : "pages"}`);
+}
+
+async function importJournalBackup(file) {
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const incoming = Array.isArray(parsed) ? parsed : Array.isArray(parsed.entries) ? parsed.entries : null;
+    if (!incoming) {
+      setToast("Invalid backup file");
+      return;
+    }
+    const existingMap = await JournalDB.getAllEntries();
+    let merged = 0;
+    for (const item of incoming) {
+      if (!item || typeof item.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(item.date)) continue;
+      const cur = existingMap[item.date];
+      if (!cur || (item.updatedAt || 0) >= (cur.updatedAt || 0)) {
+        const clean = {
+          date: item.date,
+          mood: typeof item.mood === "string" ? item.mood : "",
+          prompt: typeof item.prompt === "string" ? item.prompt : "",
+          highlight: typeof item.highlight === "string" ? item.highlight : "",
+          body: typeof item.body === "string" ? item.body : "",
+          photos: Array.isArray(item.photos) ? item.photos.slice(0, MAX_PHOTOS_PER_ENTRY) : [],
+          starred: Boolean(item.starred),
+          createdAt: item.createdAt || Date.now(),
+          updatedAt: item.updatedAt || Date.now()
+        };
+        await JournalDB.putEntry(clean);
+        merged += 1;
+      }
+    }
+    journalState.entries = await JournalDB.getAllEntries();
+    setToast(`Imported ${merged} ${merged === 1 ? "page" : "pages"}`);
+    renderJournalShell();
+  } catch {
+    setToast("Could not read backup file");
+  }
+}
+
+window.addEventListener("hashchange", () => {
+  if (window.location.hash === "#journal" && appMode !== "journal") {
+    openJournal("write");
+  } else if (window.location.hash !== "#journal" && appMode === "journal") {
+    switchToBirthday();
+  }
+});
 
 window.addEventListener("resize", () => {
   resize();
   scheduleDraw();
 });
 resize();
-intro();
+if (window.location.hash === "#journal") {
+  openJournal("write");
+} else {
+  setModeUI("birthday");
+  intro();
+}
 scheduleDraw();
 </script>
 </body>
