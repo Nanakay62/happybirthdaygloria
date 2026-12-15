@@ -1,0 +1,24 @@
+{
+  "name": "One More Wish",
+  "short_name": "Gloria's Journal",
+  "description": "A quiet birthday keepsake and private cotton-paper daily journal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2ebe0",
+  "theme_color": "#0a0810",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
