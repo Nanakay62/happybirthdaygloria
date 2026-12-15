@@ -1667,7 +1667,7 @@
     </nav>
     <div class="topbar-controls">
       <button class="quiet-ctrl" id="atmoToggle" type="button" title="Change atmosphere">
-        <span id="atmoLabel">Snow</span>
+        <span id="atmoLabel">Lanterns</span>
       </button>
       <button class="quiet-ctrl" id="soundToggle" type="button" aria-pressed="true" title="Toggle chimes">
         <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
@@ -2435,29 +2435,27 @@ stage.addEventListener("touchend", e => {
   }
 }, { passive: true });
 
-// ----- Living Atmosphere Canvas (Snow / Lanterns / Rain / Still + Stardust) -----
+// ----- Living Atmosphere Canvas (Lanterns / Still + Stardust) -----
 const cv = document.getElementById("sky");
 const ctx = cv.getContext("2d");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ATMO_KEY = "gloria_atmo_v1";
 const ATMO_MODES = [
-  { id: "snow", label: "Snow" },
   { id: "lanterns", label: "Lanterns" },
-  { id: "rain", label: "Rain" },
   { id: "still", label: "Still" }
 ];
 let currentAtmo = (() => {
   try {
     const saved = localStorage.getItem(ATMO_KEY);
-    return ATMO_MODES.some(a => a.id === saved) ? saved : "snow";
+    return ATMO_MODES.some(a => a.id === saved) ? saved : "lanterns";
   } catch {
-    return "snow";
+    return "lanterns";
   }
 })();
 atmoLabel.textContent = ATMO_MODES.find(a => a.id === currentAtmo).label;
 
 let W = 0, H = 0;
-let stars = [], flakes = [], lanterns = [], drops = [], embers = [], dust = [];
+let stars = [], lanterns = [], embers = [], dust = [];
 let swirlUntil = 0;
 let rafId = null;
 
@@ -2468,35 +2466,13 @@ function scheduleDraw() {
 }
 
 function buildAtmosphereParticles() {
-  flakes = Array.from({ length: 78 }, (_, idx) => {
-    const depth = idx % 3 === 0 ? 1.55 : idx % 2 === 0 ? 1.0 : 0.6;
-    return {
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: (Math.random() * 1.6 + 0.9) * depth,
-      vy: (0.42 + Math.random() * 0.65) * depth,
-      vx: (Math.random() - 0.5) * 0.3,
-      phase: Math.random() * 6.28,
-      depth,
-      alpha: depth > 1.2 ? 0.55 : 0.35
-    };
-  });
-
-  lanterns = Array.from({ length: 22 }, () => ({
+  lanterns = Array.from({ length: 24 }, () => ({
     x: Math.random() * W,
     y: Math.random() * H,
     r: Math.random() * 2.6 + 1.6,
     vy: -(0.22 + Math.random() * 0.32),
     phase: Math.random() * 6.28,
     alpha: Math.random() * 0.35 + 0.28
-  }));
-
-  drops = Array.from({ length: 75 }, () => ({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    len: Math.random() * 14 + 10,
-    vy: Math.random() * 6 + 7,
-    vx: -1.1
   }));
 }
 
@@ -2594,27 +2570,12 @@ function draw(time) {
 
   if (!reducedMotion) {
     const swirling = time < swirlUntil;
-    if (currentAtmo === "snow") {
-      for (const f of flakes) {
-        const breeze = Math.sin(time / 1800 + f.phase) * 0.38 * f.depth + (swirling ? 1.45 * f.depth : 0);
-        f.x += f.vx + breeze;
-        f.y += f.vy + (swirling ? -0.35 : 0);
-        if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
-        if (f.y < -14) { f.y = H + 8; }
-        if (f.x > W + 10) f.x = -10;
-        if (f.x < -10) f.x = W + 10;
-
-        ctx.globalAlpha = isJournal ? f.alpha * 0.45 : f.alpha;
-        ctx.fillStyle = isJournal ? "#9b5b4a" : "#f8f3eb";
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else if (currentAtmo === "lanterns") {
+    if (currentAtmo === "lanterns") {
       for (const l of lanterns) {
-        l.y += l.vy;
-        l.x += Math.sin(time / 2200 + l.phase) * 0.25;
+        l.y += l.vy * (swirling ? 1.8 : 1);
+        l.x += Math.sin(time / 2200 + l.phase) * 0.25 + (swirling ? 0.45 : 0);
         if (l.y < -20) { l.y = H + 20; l.x = Math.random() * W; }
+        if (l.x > W + 20) { l.x = -20; }
         ctx.globalAlpha = isJournal ? l.alpha * 0.42 : l.alpha;
         const glowR = l.r * 4.5;
         const grad = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, glowR);
@@ -2625,20 +2586,6 @@ function draw(time) {
         ctx.arc(l.x, l.y, glowR, 0, Math.PI * 2);
         ctx.fill();
       }
-    } else if (currentAtmo === "rain") {
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = isJournal ? "rgba(112,98,89,0.28)" : "rgba(240,224,208,0.26)";
-      ctx.globalAlpha = 1;
-      ctx.beginPath();
-      for (const d of drops) {
-        d.x += d.vx;
-        d.y += d.vy;
-        if (d.y > H + 20) { d.y = -20; d.x = Math.random() * W; }
-        if (d.x < -20) d.x = W + 20;
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x - d.vx * 2, d.y - d.len);
-      }
-      ctx.stroke();
     }
   }
 
