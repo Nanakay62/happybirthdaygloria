@@ -131,3 +131,13 @@ window.OPEN_WHEN_ENVELOPES = [
     ]
   }
 ];
+
+// ===== BIRTHDAY TIME CAPSULE (SEALED FOR NEXT YEAR) =====
+// Edit the letter text or unlockDate ("YYYY-MM-DD") below anytime on GitHub.
+window.BIRTHDAY_TIME_CAPSULE = {
+  label: "Open on your next birthday",
+  sealedAt: "2026-12-14",
+  unlockDate: "2027-12-14",
+  sign: "Nana",
+  body: "If you are reading this, a whole new year has turned since the night I made this page for you. I hope the months between then and now were kind to your heart, that you laughed easily and often, and that you saw even more clearly how steady, brilliant, and loved you are. Look back through the pages you wrote this year, remember every small thing you made it through, and know I am still right here cheering for the year ahead of you. Happy birthday again, Gloria."
+};
