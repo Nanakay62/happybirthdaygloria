@@ -5,6 +5,8 @@
 //   every message in that envelope, and then the deck shuffles and starts fresh.
 // - To add or edit a note anytime (even on GitHub mobile), edit the text inside quotes
 //   below and commit the change. Avoid em dashes if you want to keep the clean style.
+// - Daily slips, pinned notes, countdowns, vouchers, monthly chapters, invisible ink,
+//   and riddles live in keepsakes.js.
 
 window.OPEN_WHEN_ENVELOPES = [
   {

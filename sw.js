@@ -1,9 +1,10 @@
-const CACHE_NAME = "gloria-keepsake-v1";
+const CACHE_NAME = "gloria-keepsake-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./birthday.html",
   "./letters.js",
+  "./keepsakes.js",
   "./manifest.json",
   "./photo1.jpg",
   "./photo2.jpg",
