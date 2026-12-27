@@ -886,12 +886,35 @@
   .j-backup-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
   .j-toast{color:var(--terracotta);min-height:16px}
 
+  /* Editorial User Guide Modal */
+  .desk-strip-actions{display:inline-flex;align-items:center;gap:12px;flex-shrink:0}
+  .guide-modal-box{width:min(100%,560px)}
+  .guide-toc{
+    display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;padding:10px 0;
+    border-top:1px solid var(--ink-faint);border-bottom:1px solid var(--ink-faint);
+  }
+  .guide-toc-btn{
+    border:0;background:transparent;font-family:var(--font-display);font-size:1.02rem;
+    color:var(--ink-muted);cursor:pointer;padding:2px 0;border-bottom:1px solid transparent;
+    transition:color .2s ease,border-color .2s ease;
+  }
+  .guide-toc-btn:hover,.guide-toc-btn:focus-visible{color:var(--terracotta);border-bottom-color:var(--terracotta);outline:none}
+  .guide-section{padding:18px 0;border-bottom:1px solid var(--ink-faint)}
+  .guide-section:last-of-type{border-bottom:0;padding-bottom:4px}
+  .guide-sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+  .guide-num{font-family:var(--font-display);font-style:italic;font-size:1.08rem;color:var(--terracotta)}
+  .guide-sec-title{font-family:var(--font-display);font-size:1.28rem;font-weight:500;color:var(--ink)}
+  .guide-list{display:flex;flex-direction:column;gap:10px}
+  .guide-item{font-family:var(--font-ui);font-size:.81rem;line-height:1.62;color:var(--ink-muted);margin:0}
+  .guide-item strong{font-family:var(--font-display);font-size:1.06rem;font-weight:600;color:var(--ink);margin-right:4px}
+
   @media (max-width:560px){
     .topbar{padding:12px 14px 10px}
     body.mode-journal .topbar{padding:11px 14px 9px}
-    .mode-switch{gap:14px}
-    .topbar-controls{gap:10px}
+    .mode-switch{gap:12px}
+    .topbar-controls{gap:9px}
     .quiet-ctrl span#soundLabel{display:none}
+    .guide-modal-box{padding:24px 18px 20px}
     main{padding:72px 18px 46px}
     body.mode-journal main{padding:14px 10px 46px}
     .paper-sheet{padding:22px 16px 20px}
@@ -937,6 +960,7 @@
     <nav class="mode-switch" aria-label="Mode">
       <button class="mode-tab" id="modeJournal" type="button" aria-selected="true">Journal</button>
       <button class="mode-tab" id="modeBirthday" type="button" aria-selected="false">Birthday</button>
+      <button class="mode-tab" id="openGuideTopBtn" type="button">Guide</button>
     </nav>
     <div class="topbar-controls">
       <button class="quiet-ctrl" id="paperToneToggle" type="button" title="Switch paper lighting">
@@ -1028,6 +1052,81 @@
   </div>
 </div>
 
+<!-- User Guide Modal -->
+<div class="lightbox" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" hidden>
+  <div class="sheet-modal-box guide-modal-box" id="guideModalBox">
+    <button class="lightbox-close" id="gmClose" type="button" aria-label="Close user guide">×</button>
+    <div class="modal-eyebrow">Field notes</div>
+    <h2 class="modal-title" id="gmTitle">A Quiet Guide to Your Space</h2>
+    <p class="j-section-sub" style="margin-top:6px">Everything here was made to keep you company all year, not just on your birthday. Move through it at your own pace and use whichever corners fit your day.</p>
+    <nav class="guide-toc" aria-label="Guide sections">
+      <button class="guide-toc-btn" type="button" data-gsec="gSecToday">Today</button>
+      <button class="guide-toc-btn" type="button" data-gsec="gSecArchive">Archive</button>
+      <button class="guide-toc-btn" type="button" data-gsec="gSecLetters">Letters</button>
+      <button class="guide-toc-btn" type="button" data-gsec="gSecKeepsakes">Keepsakes</button>
+      <button class="guide-toc-btn" type="button" data-gsec="gSecPrivacy">Privacy &amp; App</button>
+    </nav>
+
+    <section class="guide-section" id="gSecToday">
+      <div class="guide-sec-head"><span class="guide-num">I.</span><h3 class="guide-sec-title">Your Daily Desk</h3></div>
+      <div class="guide-list">
+        <p class="guide-item"><strong>Daily notes &amp; slips.</strong>Short reminders, pinned notes from Nana, and date-specific greetings appear softly at the top of Today. Tap Fold whenever you want to tuck a slip out of the way.</p>
+        <p class="guide-item"><strong>Writing &amp; prompts.</strong>Pick a mood word, tap Another question to shuffle the daily prompt, jot down One good thing today, and write freely. Your page saves quietly as you go.</p>
+        <p class="guide-item"><strong>Photos &amp; dictation.</strong>Attach up to three photos per entry (resized privately on your device), or tap Dictate to speak your page instead of typing.</p>
+        <p class="guide-item"><strong>Lighting, atmosphere &amp; sound.</strong>Switch between Paper and Dusk lighting or Lanterns and Still in the top bar. Choose Quiet, Rain, or Fireplace beneath the greeting for soft writing ambience.</p>
+        <p class="guide-item"><strong>Let a worry go.</strong>Open this unrecorded scrap whenever something feels heavy. Write it plainly, then release it into drifting embers. It is never saved anywhere.</p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="gSecArchive">
+      <div class="guide-sec-head"><span class="guide-num">II.</span><h3 class="guide-sec-title">Your Archive</h3></div>
+      <div class="guide-list">
+        <p class="guide-item"><strong>Pages &amp; chapters.</strong>Browse past entries grouped by month, search for a memory by keyword, filter by mood, or jump straight to Bookmarked pages.</p>
+        <p class="guide-item"><strong>Save as image.</strong>Export any entry as a portrait cotton-paper keepsake card sized neatly for keeping in your photo gallery.</p>
+        <p class="guide-item"><strong>Play month &amp; Print yearbook.</strong>Play month turns the moods of a chapter into a short melody. Print yearbook formats your pages cleanly so you can print or save them as a PDF.</p>
+        <p class="guide-item"><strong>Calendar &amp; Birthday mode.</strong>Use Calendar dots to jump to any date. The Birthday tab in the top bar lets you revisit your candle, photo prints, and birthday letter anytime, and opens automatically every December 14.</p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="gSecLetters">
+      <div class="guide-sec-head"><span class="guide-num">III.</span><h3 class="guide-sec-title">Letters From Nana</h3></div>
+      <div class="guide-list">
+        <p class="guide-item"><strong>Open When envelopes.</strong>Each envelope holds a stack of notes. Every time you open one, you receive a fresh unseen note until the stack finishes, then it quietly starts over.</p>
+        <p class="guide-item"><strong>Full Moon envelope.</strong>Tracked by the live moon badge next to the subtitle, the silver seal opens only on real full-moon nights.</p>
+        <p class="guide-item"><strong>Invisible ink.</strong>Press and hold your thumb or cursor on the pad to warm the paper and reveal the handwriting underneath. When you let go, it cools back out of sight.</p>
+        <p class="guide-item"><strong>A Year of Us.</strong>Twelve monthly chapters that unlock naturally on the first day of each month throughout the year.</p>
+        <p class="guide-item"><strong>Birthday Time Capsule.</strong>A letter sealed beneath the red heart-and-padlock crest, waiting quietly until your next birthday on December 14.</p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="gSecKeepsakes">
+      <div class="guide-sec-head"><span class="guide-num">IV.</span><h3 class="guide-sec-title">Interactive Corners</h3></div>
+      <div class="guide-list">
+        <p class="guide-item"><strong>Constellation &amp; Wish Jar.</strong>Every One good thing today line lights another star in your sky. Tuck wishes into the jar and mark them Came true when they happen.</p>
+        <p class="guide-item"><strong>Countdown Shelf &amp; Scrapbook.</strong>Follow upcoming dates or add your own milestones, and tap any photo print to flip it over and read the note on the back.</p>
+        <p class="guide-item"><strong>Scratch-off Vouchers.</strong>Rub the gold foil off with your finger or cursor to reveal a date or favor, then tap Claim on WhatsApp to send it over.</p>
+        <p class="guide-item"><strong>Little Jar &amp; Riddle Lockbox.</strong>Draw random folded slips for gentle ideas (or add your own), and solve personal clues to unlock hidden notes from Nana.</p>
+        <p class="guide-item"><strong>Pressed Herbarium.</strong>Six botanical drawings that gradually press themselves into your collection as you reach quiet writing milestones.</p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="gSecPrivacy">
+      <div class="guide-sec-head"><span class="guide-num">V.</span><h3 class="guide-sec-title">Privacy, Backups &amp; Phone App</h3></div>
+      <div class="guide-list">
+        <p class="guide-item"><strong>Strictly on this device.</strong>Your journal entries, photos, wishes, and passcode are saved inside your browser only. Nothing is uploaded to any server.</p>
+        <p class="guide-item"><strong>Privacy lock.</strong>Select Privacy lock in the footer to set a 4-digit passcode. Use Lock now whenever you want to close the pages right away.</p>
+        <p class="guide-item"><strong>Export &amp; Import backup.</strong>Save a JSON backup file every so often, especially before switching phones or clearing browser history. You can restore or merge it anytime with Import backup.</p>
+        <p class="guide-item"><strong>Install on your Home Screen.</strong>On iPhone Safari, tap Share and then Add to Home Screen. On Android Chrome, open the menu and choose Install app or Add to Home screen for full-screen offline access.</p>
+      </div>
+    </section>
+
+    <div class="modal-foot">
+      <span class="j-section-sub">Made for you, one quiet page at a time.</span>
+      <button class="j-save-btn" id="gmDone" type="button">Back to pages</button>
+    </div>
+  </div>
+</div>
+
 <script src="letters.js"></script>
 <script src="keepsakes.js"></script>
 <script>
@@ -1085,6 +1184,7 @@ const stage = document.getElementById("stage");
 const progressDotsEl = document.getElementById("progressDots");
 const modeBirthdayBtn = document.getElementById("modeBirthday");
 const modeJournalBtn = document.getElementById("modeJournal");
+const openGuideTopBtn = document.getElementById("openGuideTopBtn");
 const paperToneToggle = document.getElementById("paperToneToggle");
 const paperToneLabel = document.getElementById("paperToneLabel");
 const atmoToggle = document.getElementById("atmoToggle");
@@ -1125,6 +1225,11 @@ const pinModal = document.getElementById("pinModal");
 const pmClose = document.getElementById("pmClose");
 const pmTitle = document.getElementById("pmTitle");
 const pmBody = document.getElementById("pmBody");
+
+const guideModal = document.getElementById("guideModal");
+const guideModalBox = document.getElementById("guideModalBox");
+const gmClose = document.getElementById("gmClose");
+const gmDone = document.getElementById("gmDone");
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
   window.addEventListener("load", () => {
@@ -1723,9 +1828,26 @@ worryModal.addEventListener("click", e => { if (e.target === worryModal) closeMo
 pmClose.addEventListener("click", () => closeModalEl(pinModal));
 pinModal.addEventListener("click", e => { if (e.target === pinModal) closeModalEl(pinModal); });
 
+function openGuideModal() {
+  saveJSON(GUIDE_SEEN_KEY, "1");
+  guideModalBox.scrollTop = 0;
+  playChime("step");
+  openModalEl(guideModal, gmClose);
+}
+openGuideTopBtn.addEventListener("click", openGuideModal);
+gmClose.addEventListener("click", () => closeModalEl(guideModal));
+gmDone.addEventListener("click", () => closeModalEl(guideModal));
+guideModal.addEventListener("click", e => { if (e.target === guideModal) closeModalEl(guideModal); });
+guideModal.querySelectorAll(".guide-toc-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const sec = document.getElementById(btn.dataset.gsec);
+    if (sec) sec.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  });
+});
+
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
-    [lightbox, letterModal, inkModal, worryModal, pinModal].forEach(m => { if (!m.hidden) closeModalEl(m); });
+    [lightbox, letterModal, inkModal, worryModal, pinModal, guideModal].forEach(m => { if (!m.hidden) closeModalEl(m); });
     return;
   }
   if (activeView === "memory" && lightbox.hidden) {
@@ -2007,6 +2129,7 @@ const SLIPS_KEY = "gloria_custom_slips_v1";
 const RIDDLES_KEY = "gloria_riddles_v1";
 const PIN_DISMISS_KEY = "gloria_pin_dismiss_v1";
 const SLIP_HIDE_KEY = "gloria_hide_slip_v1";
+const GUIDE_SEEN_KEY = "gloria_guide_seen_v1";
 
 function loadJSON(key, fallback) {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
@@ -2443,6 +2566,7 @@ function renderJournalShell() {
     <div id="jPanel"></div>
     <div class="j-sheet-footer">
       <div class="j-backup-links">
+        <button class="j-text-link muted" id="jGuideBtn" type="button">Guide</button>
         <button class="j-text-link muted" id="jExportBtn" type="button">Export backup</button>
         <button class="j-text-link muted" id="jImportBtn" type="button">Import backup</button>
         <button class="j-text-link muted" id="jPinBtn" type="button">${hasPin ? "Privacy lock (On)" : "Privacy lock"}</button>
@@ -2482,6 +2606,7 @@ function renderJournalShell() {
   document.getElementById("tabLetters").onclick = () => switchTab("letters");
   document.getElementById("tabKeepsakes").onclick = () => switchTab("keepsakes");
 
+  document.getElementById("jGuideBtn").onclick = openGuideModal;
   document.getElementById("jExportBtn").onclick = exportJournalBackup;
   const importInput = document.getElementById("jImportInput");
   document.getElementById("jImportBtn").onclick = () => importInput.click();
@@ -2517,6 +2642,10 @@ function renderDeskStrip(panel, dateKey) {
   const todayKey = localDateKey();
   if (dateKey !== todayKey) return;
   const stripItems = [];
+
+  if (!loadJSON(GUIDE_SEEN_KEY, "")) {
+    stripItems.push({ kind: "guide", label: "How this space works", text: "A short guide explains the daily pages, sealed letters, invisible ink, vouchers, and backups whenever you want a tour." });
+  }
 
   const pinned = KS.pinnedNote;
   const dismissedKey = loadJSON(PIN_DISMISS_KEY, "");
@@ -2569,7 +2698,31 @@ function renderDeskStrip(panel, dateKey) {
     left.appendChild(txt);
     row.appendChild(left);
 
-    if (item.kind === "pinned" || item.kind === "slip") {
+    if (item.kind === "guide") {
+      const actions = document.createElement("div");
+      actions.className = "desk-strip-actions";
+      const openBtn = document.createElement("button");
+      openBtn.className = "j-text-link";
+      openBtn.type = "button";
+      openBtn.textContent = "Read guide";
+      openBtn.onclick = () => {
+        row.remove();
+        if (!strip.children.length) strip.remove();
+        openGuideModal();
+      };
+      const foldBtn = document.createElement("button");
+      foldBtn.className = "j-text-link muted";
+      foldBtn.type = "button";
+      foldBtn.textContent = "Fold";
+      foldBtn.onclick = () => {
+        saveJSON(GUIDE_SEEN_KEY, "1");
+        row.remove();
+        if (!strip.children.length) strip.remove();
+      };
+      actions.appendChild(openBtn);
+      actions.appendChild(foldBtn);
+      row.appendChild(actions);
+    } else if (item.kind === "pinned" || item.kind === "slip") {
       const btn = document.createElement("button");
       btn.className = "j-text-link muted";
       btn.type = "button";
