@@ -143,3 +143,25 @@ window.BIRTHDAY_TIME_CAPSULE = {
   sign: "Nana",
   body: "If you are reading this, a whole new year has turned since the night I made this page for you. I hope the months between then and now were kind to your heart, that you laughed easily and often, and that you saw even more clearly how steady, brilliant, and loved you are. Look back through the pages you wrote this year, remember every small thing you made it through, and know I am still right here cheering for the year ahead of you. Happy birthday again, Gloria."
 };
+
+// ===== YEARLY BIRTHDAY EDITIONS =====
+// Each birthday gets its own page. An edition stays hidden until its unlockDate.
+// The 2026 edition uses the photos, reasons, and letter already built into birthday.html.
+// To add a new year, copy the template below, remove the // marks, and fill it in.
+// Upload the new photos to the repository first (for example photo4.jpg).
+//
+// {
+//   year: 2027,
+//   unlockDate: "2027-12-14",
+//   title: "Twenty twenty seven",
+//   sign: "Nana",
+//   letter: "Your letter for this year goes here.",
+//   memories: [
+//     { photo: "photo4.jpg", pos: "50% 25%", reason: "Why I celebrate you.", caption: "Short caption", backNote: "A note for the back of the print." },
+//     { photo: "photo5.jpg", pos: "50% 25%", reason: "Another reason.", caption: "Short caption", backNote: "Another back note." },
+//     { photo: "photo6.jpg", pos: "50% 25%", reason: "One more reason.", caption: "Short caption", backNote: "One more back note." }
+//   ]
+// },
+window.BIRTHDAY_EDITIONS = [
+  { year: 2026, unlockDate: "2026-12-14", title: "The first one" }
+];

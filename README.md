@@ -80,11 +80,16 @@ All of these live in `keepsakes.js`:
 - **`littleThingsJar`**: Folded idea slips Gloria can draw anytime.
 - **`riddleBox`**: Personal clues with lowercase accepted `answers` arrays and a hidden `secret` note.
 
-### 7. Editing `birthday.html` / `index.html` and offline cache
+### 7. Add a new yearly Birthday edition
+Each birthday has its own page. In `letters.js`, find `window.BIRTHDAY_EDITIONS` and add an entry for the new year (a commented template sits above it). Upload the new photos first, then fill in `year`, `unlockDate`, `title`, `sign`, `letter`, and three `memories`. The edition stays hidden until its `unlockDate`, so you can write it months ahead. Older years are kept under **Past birthdays** at the end of the birthday letter. The 2026 edition uses the content built into `birthday.html`.
+
+Wishes: after blowing out the candle, Gloria can write a wish. It is stored privately on her device (`gloria_birthday_wishes_v1`, included in her backup), sealed until the next December 14, and shown back to her on the next birthday screen with the buttons "It came true" and "Not yet". Sealed wishes are also listed in her Letters tab.
+
+### 8. Editing `birthday.html` / `index.html` and offline cache
 If you change layout, styles, or JavaScript in `birthday.html`:
 
 1. Keep `index.html` an exact copy of `birthday.html` so GitHub Pages serves the updated file at the root URL.
-2. Bump `CACHE_NAME` in `sw.js` (for example from `"gloria-keepsake-v3"` to `"gloria-keepsake-v4"`) so installed phone apps refresh cleanly.
+2. Bump `CACHE_NAME` in `sw.js` (for example from `"gloria-keepsake-v4"` to `"gloria-keepsake-v5"`) so installed phone apps refresh cleanly.
 
 ## Editorial Style Guide
 

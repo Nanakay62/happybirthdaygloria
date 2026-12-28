@@ -380,7 +380,7 @@
   .mini-shot.m2{transform:translateX(66px) rotate(7deg) translateY(7px);z-index:2}
   .mini-shot:hover,.mini-shot:focus-visible{transform:translateY(-10px) scale(1.07) rotate(0deg);z-index:5;outline:none}
 
-  .polaroid-stage{perspective:1100px;margin:4px auto 0;width:min(100%,292px)}
+  .polaroid-stage{perspective:1100px;margin:4px auto 0;width:min(100%,292px);position:relative}
   .polaroid-flip{
     position:relative;width:100%;transform-style:preserve-3d;
     transition:transform .72s cubic-bezier(.22,1,.36,1);cursor:pointer;
@@ -431,6 +431,49 @@
   .collage-hint{font-family:var(--font-ui);font-size:.74rem;color:rgba(246,239,230,.58);margin:-4px 0 16px;letter-spacing:.04em}
   .letter-card{padding:24px 22px;border-radius:3px;background:rgba(255,255,255,.04);border:1px solid rgba(240,201,158,.24);text-align:center}
   .letter-card p{margin-top:0;font-size:1.2rem;line-height:1.72}
+
+  /* Unwrapping parcel, tissue peel, wish pad, returning wish, past birthdays */
+  .parcel{display:block;margin:22px auto 0;width:220px;background:transparent;border:0;padding:0;cursor:grab;touch-action:none}
+  .parcel:focus-visible{outline:1px solid var(--champagne);outline-offset:8px;border-radius:3px}
+  .parcel svg{width:220px;height:200px;overflow:visible;display:block}
+  .parcel-lid,.parcel-bow,.parcel-glow{transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .8s ease}
+  .parcel-bow{transform-origin:110px 62px}
+  .parcel-glow{opacity:0}
+  .parcel.untied .parcel-lid{transform:translateY(-52px) rotate(-6deg);opacity:0}
+  .parcel.untied .parcel-bow{transform:translateY(26px) rotate(14deg);opacity:0}
+  .parcel.untied .parcel-glow{opacity:1}
+  .parcel-hint{margin-top:14px;font-family:var(--font-ui);font-size:.76rem;letter-spacing:.04em;color:rgba(246,239,230,.62)}
+  .tissue{
+    position:absolute;inset:-6px;z-index:4;border:0;padding:0 0 14px;cursor:grab;touch-action:none;
+    display:flex;align-items:flex-end;justify-content:center;
+    background:linear-gradient(100deg,transparent 47%,rgba(35,28,24,.07) 48.5%,transparent 50%),linear-gradient(172deg,transparent 60%,rgba(35,28,24,.06) 61%,transparent 62.5%),linear-gradient(160deg,rgba(250,246,239,.97),rgba(236,226,209,.95));
+    box-shadow:0 10px 26px rgba(0,0,0,.4);color:#706259;font-family:var(--font-display);font-style:italic;font-size:1.05rem;
+    transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .8s ease;
+  }
+  .tissue:focus-visible{outline:1px solid var(--champagne);outline-offset:4px}
+  .tissue.peeled{transform:translateY(-118%) rotate(-5deg);opacity:0;pointer-events:none}
+  .reason-box p{transition:filter .8s ease,opacity .8s ease}
+  .reason-box.veiled p{filter:blur(6px);opacity:.45}
+  .wish-pad{
+    display:block;width:100%;min-height:120px;margin-top:18px;padding:14px 16px;resize:vertical;
+    background:rgba(255,255,255,.05);border:1px solid rgba(240,201,158,.34);border-radius:3px;
+    color:var(--ivory);font-family:var(--font-display);font-style:italic;font-size:1.2rem;line-height:1.55;text-align:left;
+  }
+  .wish-pad:focus{outline:none;border-color:var(--champagne)}
+  .wish-count{margin-top:6px;text-align:right;font-family:var(--font-ui);font-size:.72rem;color:rgba(246,239,230,.5)}
+  .return-wish{margin:18px 0 4px;padding:14px 16px;border-left:1.5px solid var(--champagne);background:rgba(255,255,255,.04);text-align:left}
+  .return-wish-label{font-family:var(--font-ui);font-size:.76rem;letter-spacing:.04em;color:rgba(240,201,158,.82)}
+  .return-wish-text{margin-top:6px;font-family:var(--font-display);font-style:italic;font-size:1.22rem;line-height:1.55;color:var(--ivory)}
+  .return-wish-actions{display:flex;gap:18px;margin-top:6px}
+  .edition-tag{margin-top:14px;font-family:var(--font-display);font-style:italic;font-size:1rem;color:rgba(240,201,158,.72)}
+  .past-list{margin-top:22px;text-align:left;border-top:1px solid rgba(240,201,158,.24)}
+  .past-row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;padding:14px 4px;
+    background:transparent;border:0;border-bottom:1px solid rgba(240,201,158,.24);cursor:pointer;color:var(--ivory);text-align:left;
+  }
+  .past-row:hover,.past-row:focus-visible{background:rgba(246,239,230,.06);outline:none}
+  .past-year{font-family:var(--font-display);font-style:italic;font-size:1.5rem;color:var(--champagne)}
+  .past-title{font-family:var(--font-ui);font-size:.8rem;color:rgba(246,239,230,.68)}
   .letter-sign{margin-top:16px !important;font-family:var(--font-hand);font-size:1.82rem !important;color:var(--champagne)}
 
   /* Modals */
@@ -1084,7 +1127,7 @@
         <p class="guide-item"><strong>Pages &amp; chapters.</strong>Browse past entries grouped by month, search for a memory by keyword, filter by mood, or jump straight to Bookmarked pages.</p>
         <p class="guide-item"><strong>Save as image.</strong>Export any entry as a portrait cotton-paper keepsake card sized neatly for keeping in your photo gallery.</p>
         <p class="guide-item"><strong>Play month &amp; Print yearbook.</strong>Play month turns the moods of a chapter into a short melody. Print yearbook formats your pages cleanly so you can print or save them as a PDF.</p>
-        <p class="guide-item"><strong>Calendar &amp; Birthday mode.</strong>Use Calendar dots to jump to any date. The Birthday tab in the top bar lets you revisit your candle, photo prints, and birthday letter anytime, and opens automatically every December 14.</p>
+        <p class="guide-item"><strong>Calendar &amp; Birthday mode.</strong>Use Calendar dots to jump to any date. The Birthday tab in the top bar lets you revisit your candle, photo prints, and birthday letter anytime, and opens automatically every December 14. There you can untie the parcel, peel back each sheet of tissue, and write a wish after blowing out the candle: it is sealed and brought back to you on your next birthday. Past birthdays are kept on a shelf at the end of the letter.</p>
       </div>
     </section>
 
@@ -1135,7 +1178,7 @@ const HER_NAME = "My Love"; // e.g. "Gloria" or "My Love"
 const YOUR_NAME = "Nana";
 const BIRTHDAY_MONTH = 12;
 const BIRTHDAY_DAY = 14;
-const MEMORIES = [
+let MEMORIES = [
   {
     photo: "photo1.jpg",
     pos: "50% 22%",
@@ -1158,8 +1201,10 @@ const MEMORIES = [
     backNote: "My calm, my cheerleader, my favorite person to come home to."
   }
 ];
-const LETTER = "Another year of you, and I'm the lucky one. I hope this one is gentle with you and gives you everything you've been quietly hoping for.";
+let LETTER = "Another year of you, and I'm the lucky one. I hope this one is gentle with you and gives you everything you've been quietly hoping for.";
 const SONG = "";
+const DEFAULT_MEMORIES = MEMORIES;
+const DEFAULT_LETTER = LETTER;
 const JOURNAL_PROMPTS = [
   "What small moment today made you pause?",
   "What are you grateful for right now?",
@@ -1535,9 +1580,33 @@ function show(html, label, next, stepIndex) {
   }
 }
 
+// ----- Yearly birthday editions -----
+const peeledSet = new Set();
+let activeEdition = { year: new Date().getFullYear() };
+function getEditions() {
+  const list = Array.isArray(window.BIRTHDAY_EDITIONS) ? window.BIRTHDAY_EDITIONS : [];
+  const today = localDateKey();
+  const out = list
+    .filter(e => e && Number(e.year))
+    .map(e => Object.assign({}, e, { year: Number(e.year), unlockDate: e.unlockDate || `${Number(e.year)}-${pad2(BIRTHDAY_MONTH)}-${pad2(BIRTHDAY_DAY)}` }))
+    .filter(e => e.unlockDate <= today)
+    .sort((a, b) => a.year - b.year);
+  if (!out.length) out.push({ year: new Date().getFullYear() });
+  return out;
+}
+function setEdition(year) {
+  const eds = getEditions();
+  const ed = eds.find(e => e.year === year) || eds[eds.length - 1];
+  activeEdition = ed;
+  MEMORIES = Array.isArray(ed.memories) && ed.memories.length ? ed.memories : DEFAULT_MEMORIES;
+  LETTER = typeof ed.letter === "string" && ed.letter.trim() ? ed.letter : DEFAULT_LETTER;
+}
+
 function intro() {
   activeView = "intro";
   setCandleGlow(false);
+  setEdition();
+  const editionCount = getEditions().length;
   show(
     `<div class="intro-lines">
       <h1 class="intro-line">Late?</h1>
@@ -1545,7 +1614,8 @@ function intro() {
       <h1 class="intro-line">Forgotten?</h1>
       <h1 class="intro-line">Never.</h1>
     </div>
-    <div class="hairline-rule" aria-hidden="true"></div>`,
+    <div class="hairline-rule" aria-hidden="true"></div>
+    ${editionCount > 1 ? `<p class="edition-tag">Edition ${activeEdition.year}</p>` : ""}`,
     "Open it",
     () => {
       audioStarted = true;
@@ -1626,7 +1696,7 @@ function cake() {
     const rect = flame.getBoundingClientRect();
     playChime("wish");
     burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 48);
-    setTimeout(wish, 1950);
+    setTimeout(writeWish, 1950);
   }
   c.onclick = extinguishCandle;
 
@@ -1677,6 +1747,95 @@ function cake() {
   };
 }
 
+function loadBirthdayWishes() {
+  const w = loadJSON(BDAY_WISH_KEY, {});
+  return w && typeof w === "object" && !Array.isArray(w) ? w : {};
+}
+function wishRevealDate(year) { return `${Number(year) + 1}-${pad2(BIRTHDAY_MONTH)}-${pad2(BIRTHDAY_DAY)}`; }
+
+function writeWish() {
+  const year = activeEdition.year;
+  const existing = loadBirthdayWishes()[year];
+  if (existing && existing.text) { wish(); return; }
+  activeView = "wishwrite";
+  setCandleGlow(false);
+  renderProgress(2);
+  stage.innerHTML = `<div class="scene">
+    <h1>Write it down</h1>
+    <p>Keep it short. It will be sealed away and brought back to you on your next birthday.</p>
+    <textarea class="wish-pad" id="wishPad" maxlength="280" rows="4" aria-label="Your birthday wish" placeholder="I wish..."></textarea>
+    <div class="wish-count" id="wishCount">0 / 280</div>
+    <div class="wish-status" id="wishSealed" aria-live="polite"></div>
+    <div class="btn-row">
+      <button class="cta" id="sealWish" type="button">Seal my wish</button>
+    </div>
+    <button class="night-link" id="skipWish" type="button">Keep it to myself</button>
+  </div>`;
+  const pad = document.getElementById("wishPad"), count = document.getElementById("wishCount");
+  pad.addEventListener("input", () => { count.textContent = `${pad.value.length} / 280`; });
+  document.getElementById("sealWish").onclick = () => {
+    const text = pad.value.trim();
+    if (!text) { pad.focus(); return; }
+    const all = loadBirthdayWishes();
+    all[year] = { text, date: localDateKey(), outcome: "" };
+    saveJSON(BDAY_WISH_KEY, all);
+    const st = document.getElementById("wishSealed");
+    st.textContent = "Sealed until your next birthday.";
+    st.classList.add("show");
+    playChime("wish");
+    document.getElementById("sealWish").disabled = true;
+    setTimeout(wish, 1100);
+  };
+  document.getElementById("skipWish").onclick = () => { playChime("step"); wish(); };
+}
+
+function renderReturnWish(root) {
+  if (!root) return;
+  const all = loadBirthdayWishes();
+  const today = localDateKey();
+  const years = Object.keys(all).map(Number)
+    .filter(y => y < activeEdition.year && all[y] && all[y].text && wishRevealDate(y) <= today)
+    .sort((a, b) => b - a);
+  if (!years.length) return;
+  const y = years[0], w = all[y];
+  const card = document.createElement("div");
+  card.className = "return-wish";
+  const label = document.createElement("div");
+  label.className = "return-wish-label";
+  label.textContent = y === activeEdition.year - 1 ? "You wished this last year" : `You wished this in ${y}`;
+  const text = document.createElement("div");
+  text.className = "return-wish-text";
+  text.textContent = w.text;
+  card.appendChild(label); card.appendChild(text);
+  const answer = outcome => {
+    const cur = loadBirthdayWishes();
+    if (cur[y]) { cur[y].outcome = outcome; saveJSON(BDAY_WISH_KEY, cur); }
+    renderOutcome(outcome);
+  };
+  const renderOutcome = outcome => {
+    card.querySelectorAll(".return-wish-actions,.return-wish-note").forEach(n => n.remove());
+    if (outcome) {
+      const note = document.createElement("div");
+      note.className = "return-wish-label return-wish-note";
+      note.style.marginTop = "8px";
+      note.textContent = outcome === "came-true" ? "Noted. I hoped that one would." : "Some wishes just take longer. Keep it close.";
+      card.appendChild(note);
+      return;
+    }
+    const actions = document.createElement("div");
+    actions.className = "return-wish-actions";
+    [["It came true", "came-true"], ["Not yet", "not-yet"]].forEach(([lbl, val]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "night-link"; b.textContent = lbl;
+      b.onclick = () => { playChime("step"); answer(val); };
+      actions.appendChild(b);
+    });
+    card.appendChild(actions);
+  };
+  renderOutcome(w.outcome || "");
+  root.appendChild(card);
+}
+
 function wish() {
   activeView = "wish";
   setCandleGlow(false);
@@ -1688,13 +1847,83 @@ function wish() {
     <h1>Happy Birthday,<br><span id="name"></span></h1>
     <div class="mini-trio">${miniButtons}</div>
     <p>A birthday is one day. I'm celebrating you past it.</p>
+    <div id="returnWish"></div>
     <button class="cta" id="go" type="button">Why I celebrate you</button>
   </div>`;
   document.getElementById("name").textContent = HER_NAME;
-  document.getElementById("go").onclick = () => { playChime("step"); reason(0); };
+  renderReturnWish(document.getElementById("returnWish"));
+  document.getElementById("go").onclick = () => { playChime("step"); unwrap(); };
   stage.querySelectorAll(".mini-shot").forEach(btn => {
     btn.onclick = () => { playChime("step"); reason(Number(btn.dataset.idx)); };
   });
+}
+
+function unwrap() {
+  activeView = "unwrap";
+  setCandleGlow(false);
+  renderProgress(3);
+  stage.innerHTML = `<div class="scene">
+    <h1>Something for you</h1>
+    <button class="parcel" id="parcel" type="button" aria-label="Untie the string">
+      <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
+        <ellipse class="parcel-glow" cx="110" cy="96" rx="96" ry="70" fill="rgba(255,200,120,.16)"/>
+        <rect x="34" y="84" width="152" height="96" rx="3" fill="rgba(240,201,158,.1)" stroke="#f0c99e" stroke-width="1.25"/>
+        <rect x="104" y="88" width="12" height="92" fill="rgba(217,139,155,.3)" stroke="#d98b9b" stroke-width="1"/>
+        <g class="parcel-lid">
+          <rect x="26" y="62" width="168" height="26" rx="3" fill="rgba(240,201,158,.18)" stroke="#f0c99e" stroke-width="1.25"/>
+          <rect x="104" y="62" width="12" height="26" fill="rgba(217,139,155,.3)" stroke="#d98b9b" stroke-width="1"/>
+        </g>
+        <g class="parcel-bow">
+          <path d="M110 62 C92 34 68 44 84 62 C92 70 104 66 110 62 Z M110 62 C128 34 152 44 136 62 C128 70 116 66 110 62 Z" fill="rgba(217,139,155,.25)" stroke="#d98b9b" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M110 64 C104 84 94 94 90 106 M110 64 C116 84 126 94 130 106" stroke="#d98b9b" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="110" cy="62" r="4.5" fill="#d98b9b"/>
+        </g>
+      </svg>
+    </button>
+    <p class="parcel-hint" id="parcelHint">Drag the bow, or tap, to untie the string.</p>
+  </div>`;
+  const parcel = document.getElementById("parcel");
+  let untied = false, startX = 0, startY = 0, dragging = false;
+  const untie = () => {
+    if (untied) return;
+    untied = true;
+    parcel.classList.add("untied");
+    document.getElementById("parcelHint").textContent = "";
+    playChime("wish");
+    burst(W / 2, H * 0.4, 36);
+    setTimeout(() => reason(0), reducedMotion ? 0 : 1150);
+  };
+  parcel.addEventListener("pointerdown", e => { dragging = true; startX = e.clientX; startY = e.clientY; });
+  parcel.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 44) { dragging = false; untie(); }
+  });
+  window.addEventListener("pointerup", () => { dragging = false; }, { once: true });
+  parcel.addEventListener("click", untie);
+}
+
+function pastBirthdays() {
+  activeView = "past";
+  setCandleGlow(false);
+  renderProgress(5);
+  const eds = getEditions().slice().reverse();
+  stage.innerHTML = `<div class="scene">
+    <h1>Past birthdays</h1>
+    <p>Every year keeps its own page.</p>
+    <div class="past-list" id="pastList"></div>
+    <div class="btn-row"><button class="cta ghost" id="pastBack" type="button">Back</button></div>
+  </div>`;
+  const list = document.getElementById("pastList");
+  eds.forEach(ed => {
+    const row = document.createElement("button");
+    row.type = "button"; row.className = "past-row";
+    const y = document.createElement("span"); y.className = "past-year"; y.textContent = String(ed.year);
+    const t = document.createElement("span"); t.className = "past-title"; t.textContent = ed.title || (ed.year === activeEdition.year ? "This year" : "");
+    row.appendChild(y); row.appendChild(t);
+    row.onclick = () => { playChime("step"); setEdition(ed.year); wish(); };
+    list.appendChild(row);
+  });
+  document.getElementById("pastBack").onclick = () => { playChime("step"); letter(); };
 }
 
 function reason(i) {
@@ -1707,9 +1936,11 @@ function reason(i) {
   const mem = MEMORIES[i];
   const nextLabel = i === MEMORIES.length - 1 ? "Read my letter" : "Next";
   const indexLabel = `${String(i + 1).padStart(2, "0")} / ${String(MEMORIES.length).padStart(2, "0")}`;
+  const needTissue = !reducedMotion && !peeledSet.has(i);
   stage.innerHTML = `<div class="scene">
     <span class="step-index">${indexLabel}</span>
     <div class="polaroid-stage" id="pStage">
+      ${needTissue ? `<button class="tissue" id="tissue" type="button" aria-label="Peel back the tissue paper"><span>Peel back</span></button>` : ""}
       <button class="polaroid-flip rot-${i % 3}" id="polaroid" type="button" aria-pressed="false" aria-label="Flip photo to read note on back">
         <div class="polaroid-face polaroid-front">
           <div class="photo-frame" id="pic"><img id="img" alt="Memory ${i + 1}"></div>
@@ -1723,7 +1954,7 @@ function reason(i) {
       </button>
     </div>
     <p class="peek-hint">Tap photo to read the back</p>
-    <div class="reason-box"><p id="r"></p></div>
+    <div class="reason-box${needTissue ? " veiled" : ""}" id="reasonBox"><p id="r"></p></div>
     <div class="btn-row">
       ${i > 0 ? `<button class="cta ghost" id="prevBtn" type="button">Back</button>` : ""}
       <button class="cta" id="nextBtn" type="button">${nextLabel}</button>
@@ -1753,6 +1984,23 @@ function reason(i) {
   pStage.addEventListener("mouseleave", () => {
     if (!polaroid.classList.contains("is-flipped")) polaroid.style.transform = "";
   });
+  const tissue = document.getElementById("tissue");
+  if (tissue) {
+    let startY = 0, dragging = false, peeled = false;
+    const peel = () => {
+      if (peeled) return;
+      peeled = true;
+      peeledSet.add(i);
+      tissue.classList.add("peeled");
+      document.getElementById("reasonBox").classList.remove("veiled");
+      playChime("sparkle");
+      setTimeout(() => tissue.remove(), 950);
+    };
+    tissue.addEventListener("pointerdown", e => { dragging = true; startY = e.clientY; });
+    tissue.addEventListener("pointermove", e => { if (dragging && startY - e.clientY > 40) { dragging = false; peel(); } });
+    window.addEventListener("pointerup", () => { dragging = false; }, { once: true });
+    tissue.addEventListener("click", peel);
+  }
   const prevBtn = document.getElementById("prevBtn");
   if (prevBtn) prevBtn.onclick = () => { playChime("step"); reason(i - 1); };
   document.getElementById("nextBtn").onclick = () => { playChime("step"); reason(i + 1); };
@@ -1772,17 +2020,20 @@ function letter() {
     <div class="btn-row">
       <button class="cta" id="openJournalBtn" type="button">Open Your Journal</button>
       <button class="cta ghost" id="capsuleBtn" type="button">Next birthday's letter</button>
+      ${getEditions().length > 1 ? `<button class="cta ghost" id="pastBtn" type="button">Past birthdays</button>` : ""}
       <button class="cta ghost" id="againBtn" type="button">Replay</button>
     </div>
   </div>`;
   document.getElementById("l").textContent = LETTER;
-  document.getElementById("sign").textContent = "Yours, " + YOUR_NAME;
+  document.getElementById("sign").textContent = "Yours, " + (activeEdition.sign || YOUR_NAME);
   stage.querySelectorAll(".collage-item").forEach(btn => {
     btn.onclick = () => openLightbox(Number(btn.dataset.idx));
   });
   document.getElementById("openJournalBtn").onclick = () => { playChime("step"); openJournal("write"); };
   document.getElementById("capsuleBtn").onclick = () => { playChime("step"); openJournal("letters", localDateKey(), true); };
   document.getElementById("againBtn").onclick = () => { playChime("step"); intro(); };
+  const pastBtn = document.getElementById("pastBtn");
+  if (pastBtn) pastBtn.onclick = () => { playChime("step"); pastBirthdays(); };
   playChime("sparkle");
   burst(W / 2, H * 0.22, 42);
 }
@@ -2130,6 +2381,7 @@ const RIDDLES_KEY = "gloria_riddles_v1";
 const PIN_DISMISS_KEY = "gloria_pin_dismiss_v1";
 const SLIP_HIDE_KEY = "gloria_hide_slip_v1";
 const GUIDE_SEEN_KEY = "gloria_guide_seen_v1";
+const BDAY_WISH_KEY = "gloria_birthday_wishes_v1";
 
 function loadJSON(key, fallback) {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
@@ -3271,6 +3523,7 @@ function renderJournalLetters() {
       <h2 class="j-section-heading">Birthday Time Capsule</h2>
       <p class="j-section-sub">Sealed by Nana for next year's Gloria.</p>
       <div id="capsuleSlot"></div>
+      <div id="wishSealSlot"></div>
     </section>
   `;
 
@@ -3365,6 +3618,28 @@ function renderJournalLetters() {
       playChime("wish"); openStaticLetterModal(`Sealed on ${formatShortDate(rawCap.sealedAt)}`, rawCap.label || "Open on your next birthday", rawCap.body, rawCap.sign || YOUR_NAME);
     };
     capsuleSlot.appendChild(card);
+  }
+
+  const wishSlot = document.getElementById("wishSealSlot");
+  const sealedWishes = loadBirthdayWishes();
+  const wishYears = Object.keys(sealedWishes).map(Number).filter(y => sealedWishes[y] && sealedWishes[y].text).sort((a, b) => b - a);
+  if (wishSlot && wishYears.length) {
+    const h = document.createElement("h2"); h.className = "j-section-heading"; h.style.marginTop = "28px"; h.textContent = "Your sealed wishes";
+    const p = document.createElement("p"); p.className = "j-section-sub"; p.textContent = "The wish you make at the candle comes back to you a year later.";
+    wishSlot.appendChild(h); wishSlot.appendChild(p);
+    const list = document.createElement("div"); list.className = "wish-list";
+    wishYears.forEach(y => {
+      const w = sealedWishes[y];
+      const revealDate = wishRevealDate(y);
+      const open = todayKey >= revealDate;
+      const row = document.createElement("div"); row.className = "wish-item";
+      const left = document.createElement("span"); left.className = "wish-txt";
+      left.textContent = open ? `${y}: ${w.text}` : `${y}: sealed until ${formatDisplayDate(revealDate)}`;
+      const right = document.createElement("span"); right.className = "j-section-sub"; right.style.margin = "0";
+      right.textContent = open ? (w.outcome === "came-true" ? "Came true" : w.outcome === "not-yet" ? "Not yet" : "") : "";
+      row.appendChild(left); row.appendChild(right); list.appendChild(row);
+    });
+    wishSlot.appendChild(list);
   }
 
   if (journalState.scrollToCapsule) {
@@ -3859,7 +4134,8 @@ async function exportJournalBackup() {
   const payload = {
     version: 3, exportedAt: new Date().toISOString(), entries,
     wishes: loadJSON(WISHES_KEY, []), customCountdowns: loadJSON(CUSTOM_CD_KEY, []),
-    customSlips: loadJSON(SLIPS_KEY, []), vouchers: loadJSON(VOUCHERS_KEY, {}), riddles: loadJSON(RIDDLES_KEY, {})
+    customSlips: loadJSON(SLIPS_KEY, []), vouchers: loadJSON(VOUCHERS_KEY, {}), riddles: loadJSON(RIDDLES_KEY, {}),
+    birthdayWishes: loadBirthdayWishes()
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -3892,6 +4168,7 @@ async function importJournalBackup(file) {
     if (Array.isArray(parsed.customSlips)) saveJSON(SLIPS_KEY, parsed.customSlips);
     if (parsed.vouchers && typeof parsed.vouchers === "object") saveJSON(VOUCHERS_KEY, parsed.vouchers);
     if (parsed.riddles && typeof parsed.riddles === "object") saveJSON(RIDDLES_KEY, parsed.riddles);
+    if (parsed.birthdayWishes && typeof parsed.birthdayWishes === "object" && !Array.isArray(parsed.birthdayWishes)) saveJSON(BDAY_WISH_KEY, Object.assign({}, loadBirthdayWishes(), parsed.birthdayWishes));
     journalState.entries = await JournalDB.getAllEntries();
     setToast(`Imported ${merged} ${merged === 1 ? "page" : "pages"}`);
     renderJournalShell();
