@@ -781,6 +781,8 @@
     border:1px solid rgba(155,91,74,.5);background:var(--cotton-sheet);color:var(--terracotta);
     font-family:var(--font-display);font-style:italic;font-size:.9rem;display:grid;place-items:center;margin-bottom:10px;
   }
+  .env-card.env-below-flap{padding-top:40px}
+  .env-card.ink-card{padding-top:40px;min-height:106px}
   .env-label{font-family:var(--font-display);font-size:1.18rem;font-weight:500;line-height:1.25;color:var(--ink)}
   .env-meta{margin-top:8px;font-family:var(--font-ui);font-size:.72rem;color:var(--ink-muted)}
 
@@ -798,7 +800,7 @@
 
   /* Centered Bold Red Heart-Padlock Birthday Time Capsule */
   .capsule-section{margin-top:30px;padding-top:24px;border-top:1px solid var(--ink-faint)}
-  .capsule-env{margin-top:14px;width:100%;min-height:148px}
+  .capsule-env{margin-top:14px;width:100%;min-height:158px;padding-top:38px}
   .capsule-top-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;width:100%;margin-bottom:8px}
   .capsule-middle{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;width:100%;margin:4px 0 10px}
   .capsule-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
@@ -3544,7 +3546,7 @@ function renderJournalLetters() {
   // Full Moon Envelope
   const moonSlot = document.getElementById("moonEnvSlot");
   const fmList = Array.isArray(KS.fullMoonLetters) ? KS.fullMoonLetters : [];
-  const fmCard = document.createElement("button"); fmCard.className = "env-card"; fmCard.type = "button"; fmCard.style.width = "100%";
+  const fmCard = document.createElement("button"); fmCard.className = "env-card env-below-flap"; fmCard.type = "button"; fmCard.style.width = "100%";
   fmCard.innerHTML = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--terracotta)">${renderMoonSvg(moon.frac)}<span style="font-family:var(--font-ui);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase">${moon.phaseName}</span></div>`;
   const fmLabel = document.createElement("span"); fmLabel.className = "env-label";
   fmLabel.textContent = moon.isFullMoon ? "Tonight's Full Moon letter is open" : `Sealed until the next Full Moon (${moon.daysToFull} ${moon.daysToFull === 1 ? "day" : "days"})`;
@@ -3561,7 +3563,7 @@ function renderJournalLetters() {
   // Invisible Ink Cards
   const inkGrid = document.getElementById("inkGrid");
   (Array.isArray(KS.invisibleInkLetters) ? KS.invisibleInkLetters : []).forEach(item => {
-    const btn = document.createElement("button"); btn.className = "env-card"; btn.type = "button"; btn.style.minHeight = "92px";
+    const btn = document.createElement("button"); btn.className = "env-card ink-card"; btn.type = "button";
     const lbl = document.createElement("span"); lbl.className = "env-label"; lbl.textContent = item.title;
     const meta = document.createElement("span"); meta.className = "env-meta"; meta.textContent = "Hold thumb to warm and read";
     btn.appendChild(lbl); btn.appendChild(meta);
