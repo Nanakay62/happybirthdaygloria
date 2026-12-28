@@ -42,6 +42,7 @@
 
   /* Optional warm candlelit evening paper (toggled via Dusk / Paper) */
   body.mode-journal.paper-dusk{
+    color-scheme:dark;
     --cotton-desk:#141110;
     --cotton-sheet:#1d1816;
     --cotton-print:#26201d;
@@ -781,8 +782,15 @@
     border:1px solid rgba(155,91,74,.5);background:var(--cotton-sheet);color:var(--terracotta);
     font-family:var(--font-display);font-style:italic;font-size:.9rem;display:grid;place-items:center;margin-bottom:10px;
   }
-  .env-card.env-below-flap{padding-top:40px}
-  .env-card.ink-card{padding-top:40px;min-height:106px}
+  .env-card.moon-env{padding:18px 18px 16px}
+  .env-card.moon-env::before{display:none}
+  .moon-env-head{
+    display:flex;align-items:center;gap:8px;width:100%;padding-bottom:10px;margin-bottom:10px;
+    border-bottom:1px solid var(--ink-faint);color:var(--terracotta);
+    font-family:var(--font-ui);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .env-card.ink-card{padding:20px 18px 18px;min-height:98px}
+  .env-card.ink-card::before{display:none}
   .env-label{font-family:var(--font-display);font-size:1.18rem;font-weight:500;line-height:1.25;color:var(--ink)}
   .env-meta{margin-top:8px;font-family:var(--font-ui);font-size:.72rem;color:var(--ink-muted)}
 
@@ -794,6 +802,7 @@
   }
   .chapter-item.unlocked:hover{border-color:var(--terracotta);background:var(--cotton-tint)}
   .chapter-item.locked{opacity:.58;cursor:default}
+  body.mode-journal.paper-dusk .chapter-item.locked{opacity:.74}
   .chapter-num{font-family:var(--font-ui);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta)}
   .chapter-name{font-family:var(--font-display);font-size:1.06rem;font-weight:500;color:var(--ink)}
   .chapter-date{font-family:var(--font-ui);font-size:.7rem;color:var(--ink-muted)}
@@ -814,7 +823,7 @@
 
   /* Keepsakes Sub-Navigation & Sections */
   .ks-nav{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;
     padding-bottom:14px;border-bottom:1px solid var(--ink-faint);margin-bottom:22px;
   }
   .ks-link{
@@ -855,16 +864,17 @@
   .scrap-face{
     width:100%;background:var(--cotton-print);border:1px solid var(--ink-faint);border-radius:2px;
     padding:7px 7px 14px;box-shadow:0 8px 20px rgba(35,24,18,.1);
-    backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#231c18;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;color:var(--ink);
   }
   .scrap-face img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-  .scrap-cap{margin-top:8px;font-family:var(--font-hand);font-size:1.18rem;color:#231c18}
+  .scrap-cap{margin-top:8px;font-family:var(--font-hand);font-size:1.18rem;color:var(--ink)}
   .scrap-back{
-    position:absolute;inset:0;transform:rotateY(180deg);background:#f3ebdd;
+    position:absolute;inset:0;transform:rotateY(180deg);background:var(--cotton-tint);
     display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;
-    font-family:var(--font-hand);font-size:1.08rem;line-height:1.25;color:#231c18;
+    font-family:var(--font-hand);font-size:1.08rem;line-height:1.25;color:var(--ink);
     overflow:hidden;
   }
+  .scrap-empty{grid-column:1 / -1}
 
   .voucher-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
   .voucher-card{
@@ -900,6 +910,7 @@
     border-radius:2px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;
   }
   .herb-card.locked{opacity:.48}
+  body.mode-journal.paper-dusk .herb-card.locked{opacity:.68}
   .herb-svg{width:68px;height:78px;stroke:var(--terracotta);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
   .herb-card.locked .herb-svg{stroke:var(--ink-muted)}
   .herb-latin{font-family:var(--font-display);font-style:italic;font-size:1rem;color:var(--ink)}
@@ -1116,8 +1127,8 @@
       <div class="guide-sec-head"><span class="guide-num">I.</span><h3 class="guide-sec-title">Your Daily Desk</h3></div>
       <div class="guide-list">
         <p class="guide-item"><strong>Daily notes &amp; slips.</strong>Short reminders, pinned notes from Nana, and date-specific greetings appear softly at the top of Today. Tap Fold whenever you want to tuck a slip out of the way.</p>
-        <p class="guide-item"><strong>Writing &amp; prompts.</strong>Pick a mood word, tap Another question to shuffle the daily prompt, jot down One good thing today, and write freely. Your page saves quietly as you go.</p>
-        <p class="guide-item"><strong>Photos &amp; dictation.</strong>Attach up to three photos per entry (resized privately on your device), or tap Dictate to speak your page instead of typing.</p>
+        <p class="guide-item"><strong>Writing &amp; prompts.</strong>Pick a mood word, tap Another to shuffle the daily prompt, jot down One good thing today, and write freely. Your page saves quietly as you go.</p>
+        <p class="guide-item"><strong>Photos &amp; dictation.</strong>Attach up to six photos per entry (resized privately on your device), or tap Dictate to speak your page instead of typing.</p>
         <p class="guide-item"><strong>Lighting, atmosphere &amp; sound.</strong>Switch between Paper and Dusk lighting or Lanterns and Still in the top bar. Choose Quiet, Rain, or Fireplace beneath the greeting for soft writing ambience.</p>
         <p class="guide-item"><strong>Let a worry go.</strong>Open this unrecorded scrap whenever something feels heavy. Write it plainly, then release it into drifting embers. It is never saved anywhere.</p>
       </div>
@@ -1573,7 +1584,20 @@ function cleanupMic() {
 }
 function setCandleGlow(on) { document.body.classList.toggle("candle-lit", on); }
 
+let birthdayTimer = null;
+function clearBirthdayTimer() {
+  if (birthdayTimer) { clearTimeout(birthdayTimer); birthdayTimer = null; }
+}
+function scheduleBirthdayStep(fn, delay) {
+  clearBirthdayTimer();
+  birthdayTimer = setTimeout(() => {
+    birthdayTimer = null;
+    if (appMode === "birthday") fn();
+  }, delay);
+}
+
 function show(html, label, next, stepIndex) {
+  clearBirthdayTimer();
   cleanupMic();
   renderProgress(stepIndex);
   stage.innerHTML = `<div class="scene">${html}${label ? `<button class="cta" id="go" type="button">${label}</button>` : ""}</div>`;
@@ -1698,7 +1722,7 @@ function cake() {
     const rect = flame.getBoundingClientRect();
     playChime("wish");
     burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 48);
-    setTimeout(writeWish, 1950);
+    scheduleBirthdayStep(writeWish, 1950);
   }
   c.onclick = extinguishCandle;
 
@@ -1786,7 +1810,7 @@ function writeWish() {
     st.classList.add("show");
     playChime("wish");
     document.getElementById("sealWish").disabled = true;
-    setTimeout(wish, 1100);
+    scheduleBirthdayStep(wish, 1100);
   };
   document.getElementById("skipWish").onclick = () => { playChime("step"); wish(); };
 }
@@ -1839,6 +1863,7 @@ function renderReturnWish(root) {
 }
 
 function wish() {
+  clearBirthdayTimer();
   activeView = "wish";
   setCandleGlow(false);
   renderProgress(3);
@@ -1861,6 +1886,7 @@ function wish() {
 }
 
 function unwrap() {
+  clearBirthdayTimer();
   activeView = "unwrap";
   setCandleGlow(false);
   renderProgress(3);
@@ -1893,18 +1919,24 @@ function unwrap() {
     document.getElementById("parcelHint").textContent = "";
     playChime("wish");
     burst(W / 2, H * 0.4, 36);
-    setTimeout(() => reason(0), reducedMotion ? 0 : 1150);
+    scheduleBirthdayStep(() => reason(0), reducedMotion ? 0 : 1150);
   };
-  parcel.addEventListener("pointerdown", e => { dragging = true; startX = e.clientX; startY = e.clientY; });
+  parcel.addEventListener("pointerdown", e => {
+    dragging = true; startX = e.clientX; startY = e.clientY;
+    try { parcel.setPointerCapture(e.pointerId); } catch {}
+  });
   parcel.addEventListener("pointermove", e => {
     if (!dragging) return;
     if (Math.hypot(e.clientX - startX, e.clientY - startY) > 44) { dragging = false; untie(); }
   });
-  window.addEventListener("pointerup", () => { dragging = false; }, { once: true });
+  const endParcelDrag = () => { dragging = false; };
+  parcel.addEventListener("pointerup", endParcelDrag);
+  parcel.addEventListener("pointercancel", endParcelDrag);
   parcel.addEventListener("click", untie);
 }
 
 function pastBirthdays() {
+  clearBirthdayTimer();
   activeView = "past";
   setCandleGlow(false);
   renderProgress(5);
@@ -1929,6 +1961,7 @@ function pastBirthdays() {
 }
 
 function reason(i) {
+  clearBirthdayTimer();
   if (i < 0) return wish();
   if (i >= MEMORIES.length) return letter();
   activeView = "memory";
@@ -1938,7 +1971,8 @@ function reason(i) {
   const mem = MEMORIES[i];
   const nextLabel = i === MEMORIES.length - 1 ? "Read my letter" : "Next";
   const indexLabel = `${String(i + 1).padStart(2, "0")} / ${String(MEMORIES.length).padStart(2, "0")}`;
-  const needTissue = !reducedMotion && !peeledSet.has(i);
+  const tissueKey = `${activeEdition.year}:${i}`;
+  const needTissue = !reducedMotion && !peeledSet.has(tissueKey);
   stage.innerHTML = `<div class="scene">
     <span class="step-index">${indexLabel}</span>
     <div class="polaroid-stage" id="pStage">
@@ -1992,15 +2026,20 @@ function reason(i) {
     const peel = () => {
       if (peeled) return;
       peeled = true;
-      peeledSet.add(i);
+      peeledSet.add(tissueKey);
       tissue.classList.add("peeled");
       document.getElementById("reasonBox").classList.remove("veiled");
       playChime("sparkle");
       setTimeout(() => tissue.remove(), 950);
     };
-    tissue.addEventListener("pointerdown", e => { dragging = true; startY = e.clientY; });
+    tissue.addEventListener("pointerdown", e => {
+      dragging = true; startY = e.clientY;
+      try { tissue.setPointerCapture(e.pointerId); } catch {}
+    });
     tissue.addEventListener("pointermove", e => { if (dragging && startY - e.clientY > 40) { dragging = false; peel(); } });
-    window.addEventListener("pointerup", () => { dragging = false; }, { once: true });
+    const endTissueDrag = () => { dragging = false; };
+    tissue.addEventListener("pointerup", endTissueDrag);
+    tissue.addEventListener("pointercancel", endTissueDrag);
     tissue.addEventListener("click", peel);
   }
   const prevBtn = document.getElementById("prevBtn");
@@ -2009,6 +2048,7 @@ function reason(i) {
 }
 
 function letter() {
+  clearBirthdayTimer();
   activeView = "letter";
   setCandleGlow(false);
   renderProgress(5);
@@ -2033,7 +2073,7 @@ function letter() {
   });
   document.getElementById("openJournalBtn").onclick = () => { playChime("step"); openJournal("write"); };
   document.getElementById("capsuleBtn").onclick = () => { playChime("step"); openJournal("letters", localDateKey(), true); };
-  document.getElementById("againBtn").onclick = () => { playChime("step"); intro(); };
+  document.getElementById("againBtn").onclick = () => { playChime("step"); peeledSet.clear(); intro(); };
   const pastBtn = document.getElementById("pastBtn");
   if (pastBtn) pastBtn.onclick = () => { playChime("step"); pastBirthdays(); };
   playChime("sparkle");
@@ -2042,7 +2082,10 @@ function letter() {
 
 // ----- Modals -----
 let lastFocused = null;
+const modalCloseTimers = new WeakMap();
 function openModalEl(modalEl, focusEl) {
+  const pending = modalCloseTimers.get(modalEl);
+  if (pending) { clearTimeout(pending); modalCloseTimers.delete(modalEl); }
   lastFocused = document.activeElement;
   modalEl.hidden = false;
   requestAnimationFrame(() => modalEl.classList.add("open"));
@@ -2050,11 +2093,15 @@ function openModalEl(modalEl, focusEl) {
 }
 function closeModalEl(modalEl) {
   if (modalEl.hidden) return;
+  const pending = modalCloseTimers.get(modalEl);
+  if (pending) clearTimeout(pending);
   modalEl.classList.remove("open");
-  setTimeout(() => {
+  const tid = setTimeout(() => {
+    modalCloseTimers.delete(modalEl);
     modalEl.hidden = true;
     if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
   }, 240);
+  modalCloseTimers.set(modalEl, tid);
 }
 function openLightbox(itemOrIdx) {
   const item = typeof itemOrIdx === "number"
@@ -2109,13 +2156,15 @@ document.addEventListener("keydown", e => {
   }
 });
 
-let touchStartX = 0, touchStartY = 0;
+let touchStartX = 0, touchStartY = 0, touchStartedOnTissue = false;
 stage.addEventListener("touchstart", e => {
   if (e.touches.length !== 1) return;
+  touchStartedOnTissue = Boolean(e.target && e.target.closest && e.target.closest("#tissue"));
   touchStartX = e.touches[0].clientX;
   touchStartY = e.touches[0].clientY;
 }, { passive: true });
 stage.addEventListener("touchend", e => {
+  if (touchStartedOnTissue) { touchStartedOnTissue = false; return; }
   if (activeView !== "memory" || e.changedTouches.length !== 1) return;
   const dx = e.changedTouches[0].clientX - touchStartX;
   const dy = e.changedTouches[0].clientY - touchStartY;
@@ -2158,8 +2207,10 @@ function stopInkWarm() {
 }
 inkPad.addEventListener("pointerdown", startInkWarm);
 inkPad.addEventListener("pointermove", moveInkWarm);
+inkPad.addEventListener("pointercancel", stopInkWarm);
 window.addEventListener("pointerup", stopInkWarm);
-inkPad.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") startInkWarm(); });
+window.addEventListener("blur", stopInkWarm);
+inkPad.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); startInkWarm(); } });
 inkPad.addEventListener("keyup", stopInkWarm);
 
 function openInvisibleInkModal(item) {
@@ -2531,7 +2582,7 @@ async function exportEntryAsPng(entry) {
       if (entry.photos[0].caption) {
         g.fillStyle = "#231c18"; g.font = '500 24px "Caveat", cursive';
         const cw = g.measureText(entry.photos[0].caption).width;
-        g.fillText(entry.photos[0].caption, px + Math.max(0, (pW - cw) / 2), py + pH + 28);
+        g.fillText(entry.photos[0].caption, px + Math.max(0, (pW - Math.min(cw, pW)) / 2), py + pH + 28, pW);
       }
       textMaxW = maxW - pW - 44; photoBottomY = py + pH + 64;
     } catch {}
@@ -2546,10 +2597,20 @@ async function exportEntryAsPng(entry) {
   }
   if (entry.body && entry.body.trim()) {
     g.fillStyle = "#231c18"; g.font = '400 32px "Cormorant Garamond", Georgia, serif';
-    for (const ln of wrapCanvasLines(g, entry.body.trim(), y < photoBottomY ? textMaxW : maxW)) {
+    for (const para of String(entry.body.trim()).split(/\r?\n/)) {
       if (y > H - 150) { g.fillStyle = "#706259"; g.fillText("...", left, y); break; }
-      if (!ln) { y += 24; continue; }
-      g.fillText(ln, left, y); y += 48;
+      if (!para.trim()) { y += 24; continue; }
+      let line = "";
+      for (const w of para.split(/\s+/)) {
+        const curMax = y < photoBottomY ? textMaxW : maxW;
+        const test = line ? `${line} ${w}` : w;
+        if (g.measureText(test).width > curMax && line) {
+          if (y > H - 150) { line = ""; break; }
+          g.fillText(line, left, y); y += 48; line = w;
+        } else line = test;
+      }
+      if (line && y <= H - 150) { g.fillText(line, left, y); y += 48; }
+      if (y > H - 150) { g.fillStyle = "#706259"; g.fillText("...", left, y); break; }
     }
   }
   g.fillStyle = "#706259"; g.font = 'italic 400 26px "Cormorant Garamond", Georgia, serif';
@@ -2669,6 +2730,7 @@ function setModeUI(mode) {
 }
 
 async function switchToBirthday() {
+  clearBirthdayTimer();
   if (flushPendingSave) await flushPendingSave();
   stopDictation();
   setModeUI("birthday");
@@ -2677,6 +2739,7 @@ async function switchToBirthday() {
 }
 
 async function openJournal(initialTab = "write", dateKey = localDateKey(), scrollToCapsule = false) {
+  clearBirthdayTimer();
   cleanupMic();
   setModeUI("journal");
   setCandleGlow(false);
@@ -2851,6 +2914,7 @@ function renderJournalShell() {
 
   const switchTab = async tab => {
     if (flushPendingSave) await flushPendingSave();
+    clearToast();
     journalState.tab = tab;
     renderJournalShell();
   };
@@ -2885,10 +2949,28 @@ function updatePagesCount() {
   const count = Object.keys(journalState.entries).length;
   el.textContent = count > 0 ? `${count} ${count === 1 ? "page" : "pages"}` : "";
 }
+let toastTimer = null;
+function clearToast() {
+  if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+  journalState.toast = "";
+  const toastEl = document.getElementById("jToast");
+  if (toastEl) toastEl.textContent = "";
+}
 function setToast(msg) {
+  if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
   journalState.toast = msg;
   const toastEl = document.getElementById("jToast");
   if (toastEl) toastEl.textContent = msg;
+  if (msg) {
+    toastTimer = setTimeout(() => {
+      toastTimer = null;
+      if (journalState.toast === msg) {
+        journalState.toast = "";
+        const el = document.getElementById("jToast");
+        if (el && el.textContent === msg) el.textContent = "";
+      }
+    }, 4200);
+  }
 }
 
 // ----- Today / Write View -----
@@ -2984,7 +3066,8 @@ function renderDeskStrip(panel, dateKey) {
       btn.onclick = () => {
         if (item.kind === "pinned") saveJSON(PIN_DISMISS_KEY, item.text);
         else saveJSON(SLIP_HIDE_KEY, todayKey);
-        renderJournalWrite(dateKey);
+        row.remove();
+        if (!strip.children.length) strip.remove();
       };
       row.appendChild(btn);
     } else if (item.kind === "fullmoon") {
@@ -3546,8 +3629,8 @@ function renderJournalLetters() {
   // Full Moon Envelope
   const moonSlot = document.getElementById("moonEnvSlot");
   const fmList = Array.isArray(KS.fullMoonLetters) ? KS.fullMoonLetters : [];
-  const fmCard = document.createElement("button"); fmCard.className = "env-card env-below-flap"; fmCard.type = "button"; fmCard.style.width = "100%";
-  fmCard.innerHTML = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--terracotta)">${renderMoonSvg(moon.frac)}<span style="font-family:var(--font-ui);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase">${moon.phaseName}</span></div>`;
+  const fmCard = document.createElement("button"); fmCard.className = "env-card moon-env"; fmCard.type = "button"; fmCard.style.width = "100%";
+  fmCard.innerHTML = `<div class="moon-env-head">${renderMoonSvg(moon.frac)}<span>${moon.phaseName}</span></div>`;
   const fmLabel = document.createElement("span"); fmLabel.className = "env-label";
   fmLabel.textContent = moon.isFullMoon ? "Tonight's Full Moon letter is open" : `Sealed until the next Full Moon (${moon.daysToFull} ${moon.daysToFull === 1 ? "day" : "days"})`;
   const fmMeta = document.createElement("span"); fmMeta.className = "env-meta";
@@ -3657,13 +3740,9 @@ function renderJournalKeepsakes() {
   panel.innerHTML = `
     <div class="ks-nav" role="group" aria-label="Keepsake sections">
       <button class="ks-link" type="button" data-ks="constellation" aria-pressed="${sub === "constellation"}">Constellation</button>
-      <span style="color:var(--ink-faint)">·</span>
       <button class="ks-link" type="button" data-ks="scrapbook" aria-pressed="${sub === "scrapbook"}">Scrapbook</button>
-      <span style="color:var(--ink-faint)">·</span>
       <button class="ks-link" type="button" data-ks="vouchers" aria-pressed="${sub === "vouchers"}">Vouchers</button>
-      <span style="color:var(--ink-faint)">·</span>
       <button class="ks-link" type="button" data-ks="jar" aria-pressed="${sub === "jar"}">Little Jar</button>
-      <span style="color:var(--ink-faint)">·</span>
       <button class="ks-link" type="button" data-ks="herbarium" aria-pressed="${sub === "herbarium"}">Herbarium</button>
     </div>
     <div id="ksBody"></div>
@@ -3863,7 +3942,16 @@ function renderKsScrapbook(root) {
 
   const scrapGrid = document.getElementById("scrapGrid");
   if (journalState.scrapFilter === "nana") {
-    const prints = [...MEMORIES, ...(Array.isArray(KS.scrapbookPrints) ? KS.scrapbookPrints : [])];
+    const seenPhotos = new Set();
+    const prints = [];
+    const pushPrint = p => {
+      if (!p || !p.photo || seenPhotos.has(p.photo)) return;
+      seenPhotos.add(p.photo);
+      prints.push(p);
+    };
+    DEFAULT_MEMORIES.forEach(pushPrint);
+    getEditions().forEach(ed => { if (Array.isArray(ed.memories)) ed.memories.forEach(pushPrint); });
+    (Array.isArray(KS.scrapbookPrints) ? KS.scrapbookPrints : []).forEach(pushPrint);
     prints.forEach(p => {
       const wrap = document.createElement("div"); wrap.className = "scrap-card-wrap";
       const btn = document.createElement("button"); btn.className = "scrap-flip"; btn.type = "button";
@@ -3883,7 +3971,7 @@ function renderKsScrapbook(root) {
       (e.photos || []).forEach(p => snaps.push({ ...p, date: e.date, highlight: e.highlight }));
     });
     if (!snaps.length) {
-      const msg = document.createElement("p"); msg.className = "j-section-sub"; msg.textContent = "Photos you attach to journal pages will appear here automatically.";
+      const msg = document.createElement("p"); msg.className = "j-section-sub scrap-empty"; msg.textContent = "Photos you attach to journal pages will appear here automatically.";
       scrapGrid.appendChild(msg);
     } else {
       snaps.forEach(s => {
@@ -4184,6 +4272,7 @@ window.addEventListener("hashchange", () => {
 });
 window.addEventListener("resize", () => { resize(); scheduleDraw(); });
 resize();
+setEdition();
 if (window.location.hash === "#birthday" || (window.location.hash !== "#journal" && isTodayBirthday())) {
   setModeUI("birthday");
   intro();

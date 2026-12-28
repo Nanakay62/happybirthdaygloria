@@ -1,4 +1,4 @@
-const CACHE_NAME = "gloria-keepsake-v5";
+const CACHE_NAME = "gloria-keepsake-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -45,7 +45,7 @@ self.addEventListener("fetch", event => {
 
   if (isFreshAsset) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
